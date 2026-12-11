@@ -68,10 +68,11 @@
     modelLibPromise=new Promise((resolve,reject)=>{
       const s=doc.createElement('script');s.type='module';
       s.src='https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
-      s.addEventListener('error',()=>reject(new Error('The optional 3D viewer could not be loaded. CAD files remain available on GitHub.')), {once:true});
+      s.addEventListener('error',()=>{s.remove();reject(new Error('The optional 3D viewer could not be loaded. CAD files remain available on GitHub.'));}, {once:true});
       s.addEventListener('load',()=>customElements.whenDefined('model-viewer').then(resolve,reject),{once:true});
       doc.head.appendChild(s);
     });
+    modelLibPromise=modelLibPromise.catch(error=>{modelLibPromise=undefined;throw error;});
     return modelLibPromise;
   }
   function setupModel(hostId,loadId){
@@ -100,7 +101,7 @@
         mv.addEventListener('error',()=>{const notice=doc.createElement('p');notice.className='model-help';notice.textContent='Model failed to load. Use the CAD download link for the original files.';host.appendChild(notice);});
         host.replaceChildren(mv);
         const notice=doc.createElement('span');notice.className='model-help';notice.textContent='Drag to rotate. Scroll or pinch to zoom.';host.appendChild(notice);
-      }catch(e){started=false;load.disabled=false;load.textContent=label;const notice=doc.createElement('p');notice.className='model-help';notice.textContent=e.message;host.appendChild(notice);}
+      }catch(e){started=false;load.disabled=false;load.textContent=label;$('.model-help',host).forEach(n=>n.remove());const notice=doc.createElement('p');notice.className='model-help';notice.textContent=e.message;host.appendChild(notice);}
     });
   }
   function setupSignalforgeModel(){
