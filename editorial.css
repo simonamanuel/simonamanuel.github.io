@@ -78,3 +78,7 @@ body:not(.editorial-home) .architecture-detail{margin:10px auto 25px;max-width:7
 :root[data-theme="dark"] body:not(.editorial-home) .case-brief-decision{border-color:var(--gold)!important}
 
 :root[data-theme="dark"] body:not(.editorial-home) .assistant-panel .assistant-message.user{color:#224533!important}
+
+/* Featured project link to the source-grounded SignalForge visitor lab. */
+.project-lab-cta{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:16px;padding:9px 13px;border-radius:28px;border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:700;transition:background .18s,border-color .18s}
+.project-lab-cta:hover,.project-lab-cta:focus-visible{background:var(--paper-2);border-color:var(--forest-2)}

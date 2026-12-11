@@ -22,3 +22,11 @@ The editorial redesign was committed to the site's GitHub Pages repository. The 
 
 ## Maintaining the site
 For any new project or result, update its project page, homepage listing, guide facts and sitemap together. Recheck mobile navigation, image assets and accessibility after editing shared styles.
+
+## December 11, 2026: SignalForge portfolio lab addition
+
+- Added a scoped and source-grounded browser acquisition illustration on the existing SignalForge page; project design source and manufacturing files were not modified.
+- Verified script syntax and exercised the interactive controls in a mock-DOM execution harness. The checks covered initial SVG chart creation, 256 waveform vertices, bypass equivalence, filter selection, channel/frequency changes, trigger threshold and edge selection.
+- Audited all local HTML references and anchors, then repaired 15 legacy links to the homepage project section across seven existing case-study pages.
+- Added dependency-free Node tests for the lab and local site links and configured a GitHub Actions regression workflow. Browser rendering and end-to-end CI status still require verification after integration.
+- All generated waveforms are browser simulations; no new RTL or physical SignalForge verification was performed.
