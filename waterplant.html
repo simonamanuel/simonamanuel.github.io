@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Water treatment PLC and SCADA automation: a simulated process-control system using OpenPLC Structured Text, Modbus TCP and Ignition Perspective." name="description"/>
-<title>Water Treatment PLC &amp; SCADA Automation | Simon Amanuel</title>
+<meta content="My software-based water treatment controls project using OpenPLC, Modbus TCP and Ignition Perspective." name="description"/>
+<title>Water Treatment PLC &amp; SCADA Automation - Simon Amanuel</title>
 <link href="styles.css" rel="stylesheet"/>
 </head>
 <body class="gridlab-page waterplant-page">
@@ -28,7 +28,7 @@
 <div class="container">
 <div class="eyebrow">Independent Project · Industrial Automation</div>
 <h1>Water Treatment Plant: PLC, HMI &amp; SCADA Automation</h1>
-<p class="gridlab-intro">Developed a software-based water-treatment and distribution control system using IEC 61131-3 Structured Text, reusable PLC function blocks, Modbus TCP process-data mapping, and an Ignition Perspective operator interface. The system models equipment permissives, tank-level regulation, duty/standby intake pumping, filtration protection, and PI-based distribution pressure control.</p>
+<p class="gridlab-intro">I built a simulated water treatment and distribution system to practice PLC programming and SCADA integration. It uses Structured Text in OpenPLC, Modbus TCP for data exchange and an Ignition Perspective dashboard. The control logic covers tank filling, duty and standby pumps, filtration interlocks and pressure regulation.</p>
 <div class="tags">
 <span class="tag">OpenPLC v4</span>
 <span class="tag">Structured Text</span>
@@ -38,7 +38,7 @@
 <span class="tag">Control &amp; Instrumentation</span>
 </div>
 <div class="actions">
-<a class="button primary" href="https://github.com/simonamanuel/Waterplant_PLC_SCADA" rel="noopener noreferrer" target="_blank">View GitHub Repository ↗</a>
+<a class="button primary" href="https://github.com/simonamanuel/Waterplant_PLC_SCADA" rel="noopener noreferrer" target="_blank">View GitHub Repository</a>
 <a class="button" href="index.html#projects">Back to Projects</a>
 </div>
 <figure class="gridlab-figure">
@@ -51,32 +51,32 @@
 <div class="container">
 <div class="section-heading">
 <div class="eyebrow">01 / System architecture</div>
-<h2>PLC scan logic, Modbus registers, and SCADA supervision.</h2>
-<p>OpenPLC Runtime v4 executes inside Docker on macOS; a Modbus TCP slave exposes the process image to Ignition Maker Edition, which hosts the Perspective SCADA dashboard.</p>
+<h2>Connecting the PLC logic to SCADA</h2>
+<p>I ran OpenPLC Runtime v4 in Docker on my MacBook and connected it to Ignition Maker Edition over Modbus TCP. That let me watch process values change and issue operator commands from the dashboard.</p>
 </div>
 <div class="gridlab-feature-grid">
-<article class="gridlab-feature"><h3>PLC application</h3><p>The PLC application is partitioned into ten reusable function blocks covering pump feedback and start timers, duty/standby arbitration, tank simulation and hysteresis control, analog scaling, filtration, valve actuation, PI pressure control, distribution dynamics, and alarm management.</p></article>
-<article class="gridlab-feature"><h3>Industrial communications</h3><p>Six 16-bit holding registers publish scaled analog measurements; Modbus coils expose equipment states and receive operator requests. Ignition communicates with Unit ID 1 over a localhost-forwarded TCP connection.</p></article>
-<article class="gridlab-feature"><h3>Operator interface</h3><p>Perspective displays tank inventory, intake-pump state, filtration valve position, distribution pressure, flow, VFD command, and alarms, with bidirectional AUTO/OFF control and alarm acknowledgment.</p></article>
+<article class="gridlab-feature"><h3>PLC application</h3><p>I split the program into ten reusable function blocks for pump timing and feedback, duty/standby selection, tank level, analog scaling, filtration, valves, pressure control and alarms.</p></article>
+<article class="gridlab-feature"><h3>Industrial communications</h3><p>Six 16-bit holding registers carry scaled analog values, while Modbus coils carry equipment states and operator requests. Ignition connects to Unit ID 1 through the local TCP connection.</p></article>
+<article class="gridlab-feature"><h3>Operator interface</h3><p>The dashboard shows tank level, pump state, valve position, distribution pressure, flow, VFD command and alarms. Operators can switch between AUTO and OFF and acknowledge alarms.</p></article>
 </div>
 </div>
 </section>
 <section id="controls">
 <div class="container">
-<div class="section-heading"><div class="eyebrow">02 / Control implementation</div><h2>Sequential control, permissives, and fault-handling logic.</h2></div>
+<div class="section-heading"><div class="eyebrow">02 / Control implementation</div><h2>How the control logic works</h2></div>
 <div class="gridlab-feature-grid">
-<article class="gridlab-feature"><h3>Tank-level control</h3><p>The 50 m³ tank model integrates inflow and distribution demand. Level-based hysteresis asserts fill demand at 35% and removes it at 80%, reducing unnecessary start/stop cycling.</p></article>
-<article class="gridlab-feature"><h3>Duty/standby intake pumps</h3><p>Duty/standby arbitration sequences two intake pumps, monitors run feedback and start timeout, latches individual faults, and transfers demand to the available standby pump.</p></article>
-<article class="gridlab-feature"><h3>Filtration interlocks</h3><p>Filter differential pressure ≥80 kPa sets a blockage latch and inhibits intake. Reset requires differential pressure ≤40 kPa and an explicit operator fault-reset request.</p></article>
-<article class="gridlab-feature"><h3>Pressure control</h3><p>A PI regulator adjusts simulated VFD speed to control distribution-header pressure near a 400 kPa reference; low-tank and sensor-validity permissives disable the distribution command.</p></article>
-<article class="gridlab-feature"><h3>Level sensing</h3><p>A simulated 4-20 mA level-transmitter chain converts analog current to an engineering-unit level signal and applies signal-health checks before permissive evaluation.</p></article>
-<article class="gridlab-feature"><h3>Operator modes &amp; alarms</h3><p>OPC/Modbus tags convey mode requests, alarm indication, and acknowledgment pulses; pump, valve, level, and sensor safety decisions remain in PLC logic.</p></article>
+<article class="gridlab-feature"><h3>Tank-level control</h3><p>I modeled a 50 m³ tank. Filling starts when the level drops to 35% and stops at 80%, avoiding repeated starts near one threshold.</p></article>
+<article class="gridlab-feature"><h3>Duty/standby intake pumps</h3><p>The controller starts the duty pump and checks for run feedback. If a pump fails to start, it latches the fault and transfers the request to the available standby pump.</p></article>
+<article class="gridlab-feature"><h3>Filtration interlocks</h3><p>A filter differential pressure of at least 80 kPa trips the intake logic. The latch can reset only after pressure drops to 40 kPa or below and the operator requests a reset.</p></article>
+<article class="gridlab-feature"><h3>Pressure control</h3><p>I used a PI controller to adjust simulated VFD speed around a 400 kPa pressure target. Low tank level or invalid sensor data prevents the distribution command.</p></article>
+<article class="gridlab-feature"><h3>Level sensing</h3><p>A simulated 4 to 20 mA transmitter is scaled into tank level. Signal checks run before the value is used in the control permissives.</p></article>
+<article class="gridlab-feature"><h3>Operator modes &amp; alarms</h3><p>The HMI sends mode and alarm requests through the communication tags. Pump, valve and sensor interlocks stay in the PLC program.</p></article>
 </div>
 </div>
 </section>
 <section id="screenshots">
 <div class="container">
-<div class="section-heading"><div class="eyebrow">03 / Actual project screenshots</div><h2>Runtime screenshots and operating-state evidence.</h2><p>Screenshots capture the OpenPLC Structured Text/debug environment, the Perspective process overview, and automatic operation with live Modbus measurements.</p></div>
+<div class="section-heading"><div class="eyebrow">03 / Actual project screenshots</div><h2>Screenshots from the running system</h2><p>These screenshots show the Structured Text program and the Ignition dashboard while the simulated process is running.</p></div>
 <div class="gridlab-screenshot-grid">
 <figure class="gridlab-figure"><img alt="Ignition HMI in AUTO mode with Pump A running, tank filling and distribution pressure near 400 kPa" loading="lazy" src="assets/waterplant-automatic-operation.png"/><figcaption><strong>Automatic operation.</strong> The intake pump is running; observed flow values are 20 m³/h inflow and 10 m³/h outflow, with pressure near the 400 kPa target.</figcaption></figure>
 <figure class="gridlab-figure"><img alt="OpenPLC Editor displaying reusable function blocks, Structured Text code and live debugger values" loading="lazy" src="assets/waterplant-plc-control-logic.png"/><figcaption><strong>PLC implementation.</strong> Structured Text main program, reusable function blocks and live debugger values.</figcaption></figure>
@@ -85,23 +85,23 @@
 </section>
 <section id="commissioning">
 <div class="container">
-<div class="section-heading"><div class="eyebrow">04 / Commissioning</div><h2>Software commissioning and functional verification.</h2></div>
+<div class="section-heading"><div class="eyebrow">04 / Commissioning</div><h2>Testing the PLC and HMI</h2></div>
 <div class="gridlab-steps">
-<div class="gridlab-step"><strong>1. Normal operation</strong><p>Verified AUTO/OFF transitions, filtration-valve permissives, duty-pump operation, 35%/80% level hysteresis, and tank fill shutdown.</p></div>
-<div class="gridlab-step"><strong>2. Distribution pressure</strong><p>Observed simulated distribution pressure stabilizing near the 400 kPa setpoint, with VFD speed near 75% under the demonstrated demand condition.</p></div>
-<div class="gridlab-step"><strong>3. Fault response</strong><p>Injected simulated sensor-failure, duty-pump feedback, low-tank, and filter differential-pressure faults and observed the corresponding trip and inhibit logic.</p></div>
-<div class="gridlab-step"><strong>4. Filtration recovery</strong><p>Confirmed that the filtration blockage latch persists after differential pressure recovers and clears only when the fault-reset input is asserted under safe conditions.</p></div>
+<div class="gridlab-step"><strong>1. Normal operation</strong><p>I checked AUTO and OFF mode changes, the valve permissives, duty pump operation and the 35% and 80% tank-level thresholds.</p></div>
+<div class="gridlab-step"><strong>2. Distribution pressure</strong><p>In the demonstrated operating condition, simulated pressure settled near 400 kPa with the VFD command around 75%.</p></div>
+<div class="gridlab-step"><strong>3. Fault response</strong><p>I introduced sensor, pump-feedback, low-level and filter-pressure faults to check that the appropriate equipment was inhibited or tripped.</p></div>
+<div class="gridlab-step"><strong>4. Filtration recovery</strong><p>I checked that the filter fault stayed latched until differential pressure recovered and the reset was requested.</p></div>
 </div>
-<p class="gridlab-note" style="margin-top:24px">Scope: This is a software-only controls and SCADA demonstrator. No physical process equipment, industrial PLC I/O, or certified safety instrumented function was deployed or commissioned.</p>
+<p class="gridlab-note" style="margin-top:24px">This is a software simulation. I did not connect a physical PLC, sensors or pumps, and the safety logic has not been commissioned for a real plant.</p>
 </div>
 </section>
 <section id="source">
 <div class="container gridlab-close">
-<div><div class="eyebrow">05 / Source code &amp; project files</div><h2>Source code, configuration, and commissioning evidence.</h2><p class="muted">The repository contains IEC 61131-3 Structured Text source, Modbus server/address configuration, Ignition project and tag exports, HMI screenshots, and commissioning notes.</p></div>
-<a class="button primary" href="https://github.com/simonamanuel/Waterplant_PLC_SCADA" rel="noopener noreferrer" target="_blank">Open WaterPlant on GitHub ↗</a>
+<div><div class="eyebrow">05 / Source code &amp; project files</div><h2>Program files and test notes</h2><p class="muted">The repository includes the Structured Text program, Modbus mappings, Ignition exports, screenshots and software test notes.</p></div>
+<a class="button primary" href="https://github.com/simonamanuel/Waterplant_PLC_SCADA" rel="noopener noreferrer" target="_blank">Open WaterPlant on GitHub</a>
 </div>
 </section>
 </main>
-<footer><div class="container"><a href="index.html#projects">← All Projects</a><p class="small">Simon Amanuel · Engineering Portfolio</p></div></footer>
+<footer><div class="container"><a href="index.html#projects">← All Projects</a><p class="small">Simon Amanuel. Engineering Portfolio</p></div></footer>
 </body>
 </html>

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Three-stage Wilkinson RF power divider/combiner project: calculations, circuit simulation and microstrip modelling by Simon Amanuel." name="description"/>
-<title>RF Signal Distribution Design | Simon Amanuel</title>
+<meta content="My RF design study of a three-section Wilkinson divider and combiner, from circuit calculations to microstrip simulation." name="description"/>
+<title>RF Signal Distribution Design - Simon Amanuel</title>
 <link href="styles.css" rel="stylesheet"/>
 </head>
 <body class="rf-page">
@@ -26,7 +26,7 @@
 <div class="rf-hero-copy">
 <div class="eyebrow">RF / Microwave Design · 2026</div>
 <h1>RF Signal<br/>Distribution Design</h1>
-<p class="rf-lead">Designed and simulated a three-section Wilkinson RF power-divider/combiner network, evaluating impedance transformation, port matching, isolation, and broadband S-parameter behaviour before microstrip implementation.</p>
+<p class="rf-lead">I designed and simulated a three-section Wilkinson divider and combiner to see how the extra transmission-line sections affect matching and isolation. I started with calculations, tuned the circuit in AWRDE and then compared it with a microstrip model.</p>
 <div class="rf-role">
 <span>My work</span>
 <strong>
@@ -57,10 +57,10 @@
 <div class="container rf-overview-grid">
 <div>
 <div class="eyebrow">Project Overview</div>
-<h2>Broadband impedance matching and output-port isolation.</h2>
+<h2>Matching and isolation over a wider frequency range</h2>
 </div>
 <div class="rf-overview-copy">
-<p>Compared single- and multi-section Wilkinson topologies using analytical transmission-line synthesis and EM-aware microstrip modelling, with emphasis on return loss and output-port isolation over the design band.</p>
+<p>I compared a single-section Wilkinson network with a three-section design, paying attention to the input match and how much signal leaked between the output ports.</p>
 </div>
 </div>
 <div class="container rf-process">
@@ -91,10 +91,10 @@
 <div class="container project-evidence-callout rf-decision-callout">
 <div>
 <span>Design decision</span>
-<h3>Three-section transmission-line matching network.</h3>
+<h3>Why I used three sections</h3>
 </div>
 <div>
-<p>The single-section divider established a baseline response. Cascading three impedance-transforming sections introduced additional degrees of freedom to tune match and isolation across the frequency range.</p>
+<p>The single-section circuit gave me a starting point. Adding two more sections made it possible to tune matching and isolation across a broader part of the frequency range.</p>
 <ul>
 <li>Compared single- versus three-section broadband S-parameter responses</li>
 <li>Optimized input return loss and isolation between output ports</li>
@@ -109,30 +109,30 @@
 <div class="rf-section-head">
 <div>
 <div class="eyebrow">My Work</div>
-<h2>Transmission-line synthesis and RF circuit optimization.</h2>
+<h2>Calculations, simulations and microstrip modelling</h2>
 </div>
-<p>Used analytical impedance calculations, MATLAB, TXLINE, and AWR Design Environment to move from an ideal transmission-line network to a substrate-specific microstrip model.</p>
+<p>I calculated initial line impedances with MATLAB, checked microstrip dimensions with TXLINE and used AWR Design Environment to simulate and tune the circuit.</p>
 </div>
 <div class="rf-work-grid">
 <article>
 <span>01</span>
 <h3>Initial calculations</h3>
-<p>Calculated starting characteristic impedances and electrical lengths, then translated them into initial microstrip geometry using MATLAB and TXLINE.</p>
+<p>I calculated the initial line impedances and electrical lengths, then estimated the corresponding microstrip widths and lengths.</p>
 </article>
 <article>
 <span>02</span>
 <h3>Design comparisons</h3>
-<p>Evaluated the simulated return-loss and isolation trade-offs as the Wilkinson network increased from one matching section to three.</p>
+<p>I compared return loss and output isolation as the network changed from one section to three.</p>
 </article>
 <article>
 <span>03</span>
 <h3>Circuit optimization</h3>
-<p>Optimized transmission-line parameters in AWRDE and inspected frequency-dependent S-parameters, including matching and output-port isolation.</p>
+<p>I adjusted the line parameters in AWRDE and checked the S-parameter plots for matching and isolation.</p>
 </article>
 <article>
 <span>04</span>
 <h3>Microstrip modelling</h3>
-<p>Mapped ideal transmission lines to Rogers RO4003 microstrip widths/lengths and re-simulated the physical transmission-line representation.</p>
+<p>I translated the ideal lines to a Rogers RO4003 microstrip model and simulated the resulting response.</p>
 </article>
 </div>
 </div>
@@ -142,9 +142,9 @@
 <div class="rf-section-head">
 <div>
 <div class="eyebrow">Simulation Results</div>
-<h2>Ideal-network versus microstrip S-parameter response.</h2>
+<h2>Comparing ideal lines with microstrip</h2>
 </div>
-<p>The plots report simulated circuit and microstrip responses after parameter tuning; they are not VNA measurements of fabricated hardware.</p>
+<p>These plots compare the tuned ideal circuit with the microstrip model. They are simulation results, not measurements from a fabricated board.</p>
 </div>
 <div class="rf-results-grid">
 <figure class="rf-result-main">
@@ -218,24 +218,24 @@
             difference between TXLINE and AWRDE width calculations
           </span>
 </div>
-<p>Completed analytical design and RF/microstrip simulation. The PCB layout remained constrained by resistor-footprint availability; fabrication and measured RF validation were outside the project scope.</p>
+<p>I completed the calculations and circuit and microstrip simulations. The PCB layout was not finished because of resistor-footprint constraints, and I did not fabricate or measure the RF hardware.</p>
 </div>
 </section>
 <section class="rf-close">
 <div class="container rf-close-inner">
 <div>
 <div class="eyebrow">What I Learned</div>
-<h2>RF synthesis, broadband matching, and layout trade-offs.</h2>
+<h2>What the RF comparison taught me</h2>
 </div>
 <a class="button primary" href="index.html#projects">
-          Back to Projects →
+          Back to Projects
         </a>
 </div>
 </section>
 </main>
 <footer>
 <div class="container small">
-      Simon Amanuel · Engineering Portfolio
+      Simon Amanuel. Engineering Portfolio
     </div>
 </footer>
 </body>

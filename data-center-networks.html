@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="A team simulation study comparing TCP CUBIC, TCP BBR and three queue disciplines under synchronized data centre incast using ns-3." name="description"/>
-<title>Data Centre Congestion Control | Simon Amanuel</title>
+<title>Data Centre Congestion Control - Simon Amanuel</title>
 <link href="styles.css" rel="stylesheet"/>
 </head>
 <body class="network-page">
@@ -29,7 +29,7 @@
             Networks / Simulation · ENSC 427 · 2026
           </div>
 <h1>Data Centre<br/>Congestion Control</h1>
-<p class="network-lead">Two-person ns-3/C++ study of TCP incast, comparing CUBIC and BBR under FIFO, RED, and FqCoDel queue disciplines using aggregate goodput, flow-completion time, packet loss, and Jain’s fairness index.</p>
+<p class="network-lead">My teammate and I used ns-3 and C++ to study TCP incast, where many senders transmit to one receiver at almost the same time. We compared CUBIC and BBR with three queue disciplines and looked at throughput, completion time, packet loss and fairness.</p>
 <div class="network-role">
 <span>My contribution</span>
 <strong>
@@ -75,11 +75,11 @@
 <div class="container network-overview-grid">
 <div>
 <div class="eyebrow">Study Question</div>
-<h2>Transport congestion control under synchronized incast traffic.</h2>
+<h2>How TCP behaves when many senders transmit at once</h2>
 </div>
 <div class="network-overview-copy">
-<p>Incast produces near-simultaneous many-to-one TCP bursts. Bottleneck queue saturation increases packet loss, retransmission pressure, and tail completion times; the outcome depends on both transport congestion control and active queue management.</p>
-<p>A baseline FIFO sweep varied sender counts and queue depths. The controlled stress experiment then compared six CUBIC/BBR × FIFO/RED/FqCoDel combinations at 64 senders and a configured 50-packet queue.</p>
+<p>When many senders reach the same bottleneck together, the queue can fill quickly. We wanted to see how much the congestion-control algorithm and queue discipline changed the result.</p>
+<p>We first varied the sender count and queue depth with FIFO. For the main comparison, we held the workload at 64 senders and a 50-packet queue and tested all six combinations of CUBIC or BBR with FIFO, RED or FqCoDel.</p>
 </div>
 </div>
 <div class="container network-question-card">
@@ -106,30 +106,30 @@
 <div class="container network-section-head">
 <div>
 <div class="eyebrow">Method</div>
-<h2>Reproducible simulation design and performance metrics.</h2>
+<h2>How we ran the simulations</h2>
 </div>
-<p>The experiment tracked end-to-end transfer performance and per-flow allocation to expose throughput, latency, loss, and fairness trade-offs.</p>
+<p>We measured aggregate goodput, median flow-completion time, packet loss and Jain's fairness index, since one number alone would not describe the behavior.</p>
 </div>
 <div class="container network-method-grid">
 <article>
 <span>01</span>
 <h3>Create synchronized traffic</h3>
-<p>Generated synchronized many-to-one application traffic using ns-3 BulkSend clients and a shared bottleneck link.</p>
+<p>We used ns-3 BulkSend clients to create synchronized traffic through a shared bottleneck link.</p>
 </article>
 <article>
 <span>02</span>
 <h3>Vary the initial conditions</h3>
-<p>Swept 2 to 64 senders and bottleneck queue capacities of 10 to 100 packets to characterize congestion sensitivity.</p>
+<p>We tested 2 to 64 senders and queue depths of 10 to 100 packets before selecting the stress case.</p>
 </article>
 <article>
 <span>03</span>
 <h3>Compare six configurations</h3>
-<p>Evaluated the six congestion-control/queue-discipline pairings under a common 64-sender, 50-packet workload.</p>
+<p>We ran the six CUBIC and BBR configurations under the same 64-sender, 50-packet conditions.</p>
 </article>
 <article>
 <span>04</span>
 <h3>Analyse the trade-offs</h3>
-<p>Computed aggregate application goodput, median flow-completion time, packet loss, and Jain’s fairness index for each configuration.</p>
+<p>We calculated goodput, completion time, loss and fairness for each run.</p>
 </article>
 </div>
 </section>
@@ -137,9 +137,9 @@
 <div class="container network-section-head">
 <div>
 <div class="eyebrow">Simulation Results</div>
-<h2>No single TCP/AQM pairing dominated every metric.</h2>
+<h2>The result depended on what we measured</h2>
 </div>
-<p>Under the tested workload, CUBIC/FqCoDel achieved the highest aggregate goodput and fairness; BBR/FIFO and BBR/RED produced the shortest median flow-completion times.</p>
+<p>CUBIC with FqCoDel had the highest goodput and fairness in our test. BBR with FIFO or RED finished flows sooner. The best choice depended on the measure.</p>
 </div>
 <div class="container network-key-results">
 <div class="network-metric best">
@@ -268,54 +268,54 @@
 <div class="container network-lessons-grid">
 <div>
 <div class="eyebrow">Interpretation and Limits</div>
-<h2>Throughput, latency and fairness trade-offs in incast.</h2>
-<p>The best-performing configuration depended on the metric: maximizing goodput did not minimize median completion time. Transport control and bottleneck queue management therefore cannot be evaluated independently.</p>
-<p>Results are specific to the modeled topology, offered load, traffic synchronization, and queue parameters; other operating regimes require separate experiments.</p>
+<h2>Why the results differed</h2>
+<p>The configuration with the highest goodput was not the one with the shortest completion time. That made it clear why transport control and queue management need to be compared together.</p>
+<p>These results apply to the topology and traffic pattern we simulated. Different sender behavior, queue sizes or links could change the outcome.</p>
 </div>
 <div class="network-lesson-list">
 <article>
 <span>01</span>
 <div>
 <strong>Interactions matter</strong>
-<p>For CUBIC, FqCoDel improved aggregate goodput and fairness in the stress case, while its BBR pairing showed greater loss and lower goodput.</p>
+<p>FqCoDel helped CUBIC in this stress test, but pairing it with BBR produced more packet loss and less goodput.</p>
 </div>
 </article>
 <article>
 <span>02</span>
 <div>
 <strong>Use several measures</strong>
-<p>The maximum observed Jain fairness index was 0.51, well below the ideal value of 1; goodput, completion time, and loss provide necessary complementary evidence.</p>
+<p>Even the best fairness score was 0.51 rather than 1, so we could not judge performance by goodput alone.</p>
 </div>
 </article>
 <article>
 <span>03</span>
 <div>
 <strong>Keep the model’s limits visible</strong>
-<p>The workload intentionally synchronized senders to stress the bottleneck. FqCoDel supplied fair queueing with controlled delay; it was not an implementation of weighted fair queueing.</p>
+<p>We deliberately synchronized the senders to stress the bottleneck. FqCoDel provided fair queueing and delay control, not weighted fair queueing.</p>
 </div>
 </article>
 </div>
 </div>
 <div class="container network-team-note">
 <span>Team Project</span>
-<p>This was a two-person project with equal contributions to experiment design, ns-3/C++ implementation, metric extraction, interpretation, and reporting.</p>
+<p>My teammate and I split the experiment design, ns-3 and C++ work, analysis and reporting equally.</p>
 </div>
 </section>
 <section class="network-close">
 <div class="container network-close-inner">
 <div>
 <div class="eyebrow">What I Learned</div>
-<h2>Experimental network modelling and transport-performance analysis.</h2>
+<h2>What we learned from the experiment</h2>
 </div>
 <a class="button primary" href="index.html#projects">
-          Back to Projects →
+          Back to Projects
         </a>
 </div>
 </section>
 </main>
 <footer>
 <div class="container small">
-      Simon Amanuel · Engineering Portfolio
+      Simon Amanuel. Engineering Portfolio
     </div>
 </footer>
 </body>

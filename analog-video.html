@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Analog video display project involving circuit design, LTspice simulation, regulated power rails and oscilloscope testing." name="description"/>
-<title>Analog Video Display System | Simon Amanuel</title>
+<title>Analog Video Display System - Simon Amanuel</title>
 <link href="styles.css" rel="stylesheet"/>
 </head>
 <body class="analog-page">
@@ -28,7 +28,7 @@
             Analog Electronics · ENSC 425 · 2026
           </div>
 <h1>Analog Video<br/>Display System</h1>
-<p class="analog-lead">Designed and bench-tested analog stages that decode NTSC composite-video timing and luminance into synchronization, horizontal/vertical deflection, and intensity-control signals for oscilloscope display.</p>
+<p class="analog-lead">I worked on an analog circuit that takes an NTSC composite-video signal and separates the timing and picture information needed for an oscilloscope display. I designed, simulated and tested the sync, sweep and brightness-control stages.</p>
 <div class="analog-role">
 <span class="analog-role-label">My work</span>
 <span>
@@ -76,11 +76,11 @@
 <div class="container analog-intro-grid">
 <div>
 <div class="eyebrow">Project Overview</div>
-<h2>NTSC synchronization extraction and analog deflection.</h2>
+<h2>Turning video timing into sweep signals</h2>
 </div>
 <div class="analog-intro-copy">
-<p>Composite video multiplexes luminance and line/frame synchronization. The circuit separates these functions to drive oscilloscope X/Y deflection and Z-axis brightness modulation.</p>
-<p>The signal chain combines input conditioning, sync separation, horizontal and vertical sweep generators, and luminance-derived intensity control. LTspice simulations and bench oscilloscope traces were used to verify timing and signal integrity.</p>
+<p>An NTSC signal carries picture brightness and timing together. The circuit separates them so the oscilloscope can use the timing for horizontal and vertical sweeps and the picture signal for brightness.</p>
+<p>I used LTspice to examine each stage before checking the waveforms on the bench. In particular, I looked at sync pulses, sweep ramps and how one stage affected the next.</p>
 </div>
 </div>
 <div aria-label="Video processing stages" class="container analog-flow">
@@ -114,39 +114,39 @@
 <div class="analog-section-head">
 <div>
 <div class="eyebrow">My Work</div>
-<h2>Analog subsystem design and waveform-level validation.</h2>
+<h2>Designing and checking each analog stage</h2>
 </div>
-<p>Developed and evaluated analog circuit stages, checked intermediate waveform timing, and isolated interstage loading, grounding, and supply problems during integration.</p>
+<p>My work included circuit design, LTspice simulation and oscilloscope testing. I also traced problems caused by stage loading, grounding and power supplies during integration.</p>
 </div>
 <div class="analog-work-grid">
 <article class="analog-work-card">
 <span class="analog-card-num">01</span>
 <h3>Analog circuit design</h3>
-<p>Designed and debugged video input conditioning, timing extraction, X/Y ramp generation, and brightness-modulation signal paths.</p>
+<p>I worked on the video input, sync extraction, horizontal and vertical ramp generators, and brightness-control signal path.</p>
 </article>
 <article class="analog-work-card">
 <span class="analog-card-num">02</span>
 <h3>LTspice simulation</h3>
-<p>Used LTspice transient analysis to examine pulse timing, ramp linearity, operating-point voltages, and expected interstage signal levels.</p>
+<p>I used transient simulations to check pulse timing, ramp shape, DC operating points and expected voltage levels between stages.</p>
 </article>
 <article class="analog-work-card">
 <span class="analog-card-num">03</span>
 <h3>Oscilloscope measurements</h3>
-<p>Measured synchronization pulses, blanking intervals, and deflection ramps with an oscilloscope and compared traces against the intended timing sequence.</p>
+<p>I measured sync pulses, blanking intervals and ramp waveforms on the oscilloscope and compared them with the expected timing.</p>
 </article>
 <article class="analog-work-card">
 <span class="analog-card-num">04</span>
 <h3>Stage-by-stage debugging</h3>
-<p>Brought up individual stages and traced signal propagation to isolate amplitude, timing, and interface faults before full-chain integration.</p>
+<p>I tested stages separately and followed the signal between them when timing or amplitude did not look right.</p>
 </article>
 </div>
 <div class="project-evidence-callout analog-power-callout">
 <div>
 <span>Power Supplies and Integration</span>
-<h3>Bipolar rails, local regulation, and analog signal integrity.</h3>
+<h3>Power supplies and grounding</h3>
 </div>
 <div>
-<p>Distributed ±12 V analog rails and derived regulated ±5 V supplies using 7805/7905 regulators; addressed local decoupling, common-reference grounding, and noise coupling between timing and video-processing stages.</p>
+<p>The circuit used positive and negative 12 V rails, with 7805 and 7905 regulators for local 5 V supplies. I paid attention to decoupling and common grounding because noise and reference differences affected the video and timing stages.</p>
 <ul>
 <li>Bipolar ±12 V supply distribution and return paths</li>
 <li>7805/7905 linear-regulator stages for local ±5 V rails</li>
@@ -162,9 +162,9 @@
 <div class="analog-section-head">
 <div>
 <div class="eyebrow">Bench Measurements</div>
-<h2>Bench verification of NTSC timing and sweep waveforms.</h2>
+<h2>Checking timing on the oscilloscope</h2>
 </div>
-<p>Bench testing used controlled signal sources and video input to inspect horizontal sync, vertical timing, blanking intervals, and ramp-generator waveforms.</p>
+<p>On the bench, I checked horizontal sync, vertical timing, blanking and ramp waveforms with the oscilloscope.</p>
 </div>
 <div class="analog-gallery">
 <figure class="analog-shot analog-shot-large">
@@ -224,7 +224,7 @@
 <div class="analog-result-strip">
 <div>
 <span aria-hidden="true" class="analog-result-mark">✓</span>
-<p>Subsystem-level tests exposed how supply regulation, grounding, and interstage loading affect synchronization and sweep accuracy; simulation results were compared with measured waveforms during bring-up.</p>
+<p>The bench work made the effects of grounding, supply regulation and stage loading easier to see. I used the measured waveforms alongside the LTspice results while debugging.</p>
 </div>
 </div>
 </div>
@@ -243,17 +243,17 @@
 <div class="container analog-close-card">
 <div>
 <div class="eyebrow">Project Summary</div>
-<h2>Analog signal-chain design and laboratory validation.</h2>
+<h2>Analog design and bench testing</h2>
 </div>
 <a class="button primary" href="index.html#projects">
-          Back to Projects →
+          Back to Projects
         </a>
 </div>
 </section>
 </main>
 <footer>
 <div class="container small">
-      Simon Amanuel · Engineering Portfolio
+      Simon Amanuel. Engineering Portfolio
     </div>
 </footer>
 </body>
