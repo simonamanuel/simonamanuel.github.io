@@ -1,23 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="description" content="My six-layer FPGA mixed-signal data acquisition PCB: design, routing, CAD verification and remaining hardware validation."/>
-<title>SignalForge | Engineering Portfolio</title>
-<link rel="stylesheet" href="styles.css"/>
-<link rel="stylesheet" href="portfolio-additions.css"/>
-<link rel="stylesheet" href="signalforge.css"/></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SignalForge is my dual-channel FPGA data acquisition project. See the six-layer KiCad PCB, acquisition and DSP RTL, Python host software, verification results and desktop enclosure CAD.">
+  <title>SignalForge - Engineering Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portfolio-additions.css">
+  <link rel="stylesheet" href="signalforge.css">
+</head>
 <body class="stm-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <nav aria-label="Main navigation">
-  <div class="container nav-inner"><a class="brand" href="index.html">Simon Amanuel</a>
-    <div class="nav-links"><a href="index.html#electronics-embedded">Electronics Projects</a><a href="#architecture">Architecture</a><a href="#gallery">PCB Gallery</a><a href="#verification">Verification</a></div>
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">Simon Amanuel</a>
+    <div class="nav-links">
+      <a href="index.html#electronics-embedded">Electronics Projects</a>
+      <a href="#architecture">System Design</a>
+      <a href="#implementation">FPGA and Software</a>
+      <a href="#enclosure">3D Enclosure</a>
+      <a href="#verification">Verification</a>
+    </div>
   </div>
 </nav>
 <main id="main-content">
-<header class="stm-hero"><div class="container"><div class="eyebrow">Electronics &amp; Embedded Systems / Hardware Design</div><h1>SignalForge</h1><p class="stm-intro">FPGA-Based Mixed-Signal Data Acquisition PCB</p><p>I designed a six-layer board to bring two analog input channels through conditioning and conversion into an FPGA, with a USB interface to a host computer. This project took me from hierarchical schematic capture through a dense BGA breakout and documented CAD verification.</p><p class="stm-disclaimer"><strong>PCB design and CAD verification complete; physical fabrication and testing pending.</strong> These are design results, not measured hardware performance.</p><figure class="stm-render"><img src="assets/signalforge/SignalForge_3D_Top_Angled.png" alt="Actual angled top-side KiCad 3D render of my SignalForge PCB" fetchpriority="high"/><figcaption>Top-side KiCad 3D render of the supplied design; not a physical prototype.</figcaption></figure><div class="stm-actions"><a class="button primary" href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a><a class="button primary" href="assets/signalforge/SignalForge_Engineering_Case_Study.pdf">Read engineering case study</a><a class="button" href="assets/signalforge/SignalForge_Portfolio_Presentation.pdf">Download presentation</a></div></div></header>
-<div class="container stm-stats"><article><strong>6 layers</strong><span>Mixed-signal PCB</span></article><article><strong>BGA-256</strong><span>Lattice ECP5 FPGA</span></article><article><strong>0.15 mm</strong><span>Minimum trace / clearance</span></article><article><strong>0 violations</strong><span>Enabled KiCad DRC checks</span></article></div>
-<section class="stm-section" id="architecture"><div class="container"><div class="eyebrow">System architecture</div><h2>Two analog channels, one digital acquisition path.</h2><p>I organized the design into a top-level schematic and eight hierarchical sheets. I kept the analog channels, conversion, FPGA core, configuration, USB, power and debug circuitry distinct so I could review their interfaces systematically.</p><div class="sf-flow" aria-label="System architecture diagram"><span>Two BNC inputs</span><b>→</b><span>Analog conditioning</span><b>→</b><span>ADS7253 ADC</span><b>→</b><span>ECP5 FPGA</span><b>→</b><span>FT232H / USB-B</span></div><p class="sf-support">Supporting blocks: TPS62130A regulators · REF5025 reference · W25Q128 configuration flash · JTAG and debug</p><div class="stm-subsystems"><article><h3>Analog front ends</h3><p>I used OPA2320 and OPA320 stages ahead of the ADS7253, with a REF5025 reference. Analog accuracy, noise and usable bandwidth still need to be measured.</p></article><article><h3>FPGA and host interface</h3><p>The LFE5U-25F-7BG256I FPGA connects the conversion path to an FT232HL USB interface. Configuration flash and JTAG provide the intended programming and debug paths.</p></article><article><h3>Layer planning</h3><p>The nominal stack is 1.6 mm FR4 with six copper layers. In1.Cu and In4.Cu carry GND zones; signal routing uses the outer and inner signal layers. The exact stackup still needs fabricator approval.</p></article></div></div></section>
-<section class="stm-section" id="gallery"><div class="container"><div class="eyebrow">Design evidence</div><h2>The actual board, from both sides.</h2><div class="stm-gallery"><figure><img loading="lazy" src="assets/signalforge/SignalForge_3D_Top_Orthographic.png" alt="SignalForge Top-down 3D render"/><figcaption>Top-down 3D render — supplied CAD design view.</figcaption></figure><figure><img loading="lazy" src="assets/signalforge/SignalForge_3D_Bottom.png" alt="SignalForge Bottom-side 3D render"/><figcaption>Bottom-side 3D render — supplied CAD design view.</figcaption></figure><figure><img loading="lazy" src="assets/signalforge/SignalForge_Copper_Top_View.png" alt="SignalForge Top PCB layout visualization"/><figcaption>Top PCB layout visualization — supplied CAD design view.</figcaption></figure><figure><img loading="lazy" src="assets/signalforge/SignalForge_Copper_Bottom_View.png" alt="SignalForge Bottom PCB layout visualization"/><figcaption>Bottom PCB layout visualization — supplied CAD design view.</figcaption></figure></div></div></section><section class="stm-section"><div class="container"><div class="eyebrow">Engineering challenge</div><h2>Closing the last FPGA connection.</h2><p>My last open net was <code>FTDI_WR_N</code> at U11.G13. The neighboring <code>FTDI_D4</code> and <code>FTDI_RXF_N</code> escapes, <code>DEBUG_0</code> on an inner layer, and back-side decoupling pads constrained the available via landings.</p><p>I resolved it with local D4 breakout changes, a revised DEBUG_0 route and a 0.24 mm leftward shift of C51. WR_N then escaped through ordinary 0.40 mm / 0.20 mm through-vias and In2.Cu / In3.Cu. I preserved 1,991 of the 2,012 original routing objects and checked that every previously connected pad group remained connected. C60 stayed in place in the final repair.</p><div class="sf-flow" aria-label="Routing repair diagram"><span>U11.G13 / F.Cu</span><b>→</b><span>Standard through-via</span><b>→</b><span>In2.Cu / In3.Cu</span><b>→</b><span>Existing U13.27 / R53.2 branch</span></div><p class="sf-support">Routing-path diagram based on the verified repair report; not a KiCad screenshot.</p><p>I used native connectivity and DRC to verify the actual connection; simply removing the visible ratsnest would not have been enough.</p></div></section>
-<section class="stm-section" id="verification"><div class="container"><div class="eyebrow">Verification and limits</div><h2>Connected in CAD. Hardware validation comes next.</h2><table class="sf-table"><caption>Native KiCad results on the verified saved PCB</caption><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Unconnected items</td><td>0</td></tr><tr><td>DRC violations</td><td>0</td></tr><tr><td>Schematic parity mismatches</td><td>0</td></tr></tbody></table><p><a href="assets/signalforge/SignalForge_Final_DRC.rpt">Read the archived native DRC report</a>. I retained the existing check settings and did not relax design rules to close the final net. These checks do not establish timing, signal integrity, thermal behavior or measured analog performance.</p><div class="stm-verification"><article><h3>Manufacturing outputs prepared</h3><p>I prepared 13 Gerber layers, a Gerber job file, plated and non-plated drill files, a BOM, three fabrication drawings and two-sided placement files. Placement contains 151 top and 51 bottom entries, including U8/U9/U10; R50/R51 are DNP and excluded.</p></article><article><h3>Before fabrication</h3><p>I still need manufacturer approval of the stackup, thermal-via treatment, stencil and DNP apertures, and procurement-ready component part numbers. Fabrication, assembly, rail checks, FPGA programming, ADC/USB operation and analog measurements have not been completed.</p></article></div><p class="sf-note"><strong>Revision transparency:</strong> The archived KiCad source records copper finish "None", while the supplied Gerber job specifies ENIG. I have preserved both original revisions; the selected manufacturing finish is ENIG. The source and exports are not claimed to be binary-identical. Manufacturer review is required before ordering.</p></div></section></main><footer><div class="container small">Simon Amanuel · Engineering Portfolio · <a href="index.html#electronics-embedded">Back to electronics projects</a></div></footer></body></html>
+  <header class="stm-hero">
+    <div class="container">
+      <div class="eyebrow">Electronics and Embedded Systems</div>
+      <h1>SignalForge</h1>
+      <p class="stm-intro">Dual-channel FPGA data acquisition system</p>
+      <p>I started SignalForge with a hardware goal: design a board that could take in two analog signals, digitize them and send the data to a computer. The work grew into a six-layer PCB, FPGA acquisition and signal-processing logic, a Python host application and a desktop enclosure.</p>
+      <p>I used KiCad for the electronics, Verilog for the FPGA, Python for the host side and AutoCAD for Mac to review the enclosure drawings. The digital system has passed simulation and FPGA implementation checks. The PCB and case have not been manufactured.</p>
+      <p class="stm-disclaimer"><strong>Design and simulation stage.</strong> Internal FPGA timing and recorded design checks pass. External interface timing, power-delivery margins, component qualification and manufacturer approval still need to be resolved before a board order.</p>
+      <figure class="stm-render">
+        <img src="assets/signalforge/SignalForge_3D_Top_Angled.png" alt="Angled KiCad 3D render of the SignalForge six-layer FPGA circuit board" fetchpriority="high">
+        <figcaption>KiCad model of the completed PCB layout. This is a CAD render, not a photo of a built board.</figcaption>
+      </figure>
+      <div class="stm-actions">
+        <a class="button primary" href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ" target="_blank" rel="noopener noreferrer">View source and CAD files</a>
+        <a class="button" href="#enclosure">See the enclosure</a>
+        <a class="button" href="assets/signalforge/SignalForge_Engineering_Case_Study.pdf">Earlier PCB case study</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container stm-stats" aria-label="Project facts">
+    <article><strong>6 layers</strong><span>KiCad PCB</span></article>
+    <article><strong>2 channels</strong><span>Analog acquisition</span></article>
+    <article><strong>50 / 60 MHz</strong><span>FPGA clock domains</span></article>
+    <article><strong>Rev B</strong><span>Enclosure CAD</span></article>
+  </div>
+
+  <section class="stm-section" id="architecture">
+    <div class="container">
+      <div class="eyebrow">Hardware design</div>
+      <h2>From the BNC inputs to the host computer</h2>
+      <p>The two analog inputs pass through conditioning stages and into a Texas Instruments ADS7253 converter. A Lattice ECP5 FPGA handles acquisition, triggering, filtering, FFT processing and data transfer. An FT232H provides the planned USB connection to the host.</p>
+      <div class="sf-flow" aria-label="SignalForge data path">
+        <span>Two BNC inputs</span><b>→</b>
+        <span>Analog conditioning</span><b>→</b>
+        <span>ADS7253 ADC</span><b>→</b>
+        <span>ECP5 FPGA</span><b>→</b>
+        <span>FT232H USB</span><b>→</b>
+        <span>Python host</span>
+      </div>
+      <div class="stm-subsystems">
+        <article>
+          <h3>Analog and power</h3>
+          <p>I used OPA2320 and OPA320 analog stages ahead of the ADC, and three TPS62130A regulators for the board supplies. The ADC controller now selects its internal 2.5 V references. Supply headroom and actual analog accuracy still need hardware qualification.</p>
+        </article>
+        <article>
+          <h3>FPGA and USB</h3>
+          <p>The LFE5U-25F ECP5 FPGA operates with separate 50 MHz acquisition and 60 MHz FTDI clock domains. Clock-crossing FIFOs move data between them. Configuration flash and JTAG connections are included for programming and debugging.</p>
+        </article>
+        <article>
+          <h3>Six-layer PCB</h3>
+          <p>The board is 140 by 100 mm, with a 1.6 mm nominal thickness and 0.15 mm minimum trace width and clearance. The design includes a dense BGA-256 breakout, power and ground copper, and both analog and digital routing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="stm-section" id="implementation">
+    <div class="container">
+      <div class="eyebrow">FPGA and software</div>
+      <h2>Building the acquisition path</h2>
+      <p>After the board layout, I worked through the digital side rather than treating the PCB as the finished project. I developed the ADC serial interface and board-level integration around the existing acquisition, trigger, FIFO, filter and FFT modules. On the computer side, I added Python tools to decode the data stream, check packet integrity and export results.</p>
+      <div class="stm-verification">
+        <article>
+          <h3>ADC interface and startup</h3>
+          <p>The ADS7253 interface uses 32-clock dual-channel frames. During the electrical review, I found that the original external-reference configuration did not match the PCB wiring. The updated controller enables the internal references using configuration value <code>0x8240</code> and waits 16 ms before acquisition. This behavior passed the targeted simulation checks.</p>
+        </article>
+        <article>
+          <h3>Processing and data transfer</h3>
+          <p>The FPGA path includes triggering, filtering, FFT results and measurements, with a FIFO between the acquisition and USB clock domains. The host software checks packet sequencing and CRCs and supports data exports. These features were exercised with simulated ADC and FTDI behavior, not live USB hardware.</p>
+        </article>
+      </div>
+      <p>The simulation campaign checked two board configurations, including a different channel, trigger direction and filter setting. The end-to-end scoreboards compared filtered samples, FFT bins and measurement records against independent expected data. That gave me a way to verify the processing chain before a physical board exists.</p>
+      <div class="stm-actions">
+        <a class="button" href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/tree/main/rtl" target="_blank" rel="noopener noreferrer">FPGA RTL</a>
+        <a class="button" href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/tree/main/integration" target="_blank" rel="noopener noreferrer">Interface and host code</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stm-section" id="gallery">
+    <div class="container">
+      <div class="eyebrow">PCB layout</div>
+      <h2>Board design and routing</h2>
+      <div class="stm-gallery">
+        <figure><img loading="lazy" src="assets/signalforge/SignalForge_3D_Top_Orthographic.png" alt="Top view of the SignalForge PCB in KiCad"><figcaption>Top-side PCB assembly model</figcaption></figure>
+        <figure><img loading="lazy" src="assets/signalforge/SignalForge_3D_Bottom.png" alt="Bottom view of the SignalForge PCB in KiCad"><figcaption>Bottom-side PCB assembly model</figcaption></figure>
+        <figure><img loading="lazy" src="assets/signalforge/SignalForge_Copper_Top_View.png" alt="SignalForge front copper layout"><figcaption>Front copper layout</figcaption></figure>
+        <figure><img loading="lazy" src="assets/signalforge/SignalForge_Copper_Bottom_View.png" alt="SignalForge rear copper layout"><figcaption>Rear copper layout</figcaption></figure>
+      </div>
+      <h3 class="sf-subheading">The last difficult connection</h3>
+      <p>The final open net was <code>FTDI_WR_N</code> at FPGA ball U11.G13. Nearby data lines and back-side decoupling left very little room for another via. I reworked the local <code>FTDI_D4</code> breakout, moved C51 by 0.24 mm and adjusted the <code>DEBUG_0</code> inner-layer route. That made room to connect WR_N without rebuilding the rest of the board.</p>
+      <p>The routing comparison showed that 1,991 of 2,012 original routing objects were unchanged. I then checked the complete PCB for open connections and electrical rule violations.</p>
+    </div>
+  </section>
+
+  <section class="stm-section" id="enclosure">
+    <div class="container">
+      <div class="eyebrow">Mechanical CAD</div>
+      <h2>Designing the desktop enclosure</h2>
+      <p>I also wanted a practical housing for the board. I used the PCB's KiCad STEP export to develop a two-part desktop enclosure and reviewed the 3D drawings in AutoCAD for Mac. The model includes PCB standoffs, a removable cover, openings for the two BNC inputs, a USB opening, a power cable entry and ventilation.</p>
+      <div class="stm-gallery sf-case-gallery">
+        <figure>
+          <img loading="lazy" src="assets/signalforge/SignalForge_Enclosure_RevB_Closed.jpg" alt="SignalForge Revision B desktop enclosure shown with its cover installed">
+          <figcaption>Revision B enclosure with the cover installed. CAD visualization.</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/signalforge/SignalForge_Enclosure_RevB_Exploded.jpg" alt="SignalForge Revision B enclosure with the lid separated from the base">
+          <figcaption>Exploded CAD view showing the base and removable lid.</figcaption>
+        </figure>
+      </div>
+      <div class="stm-verification">
+        <article>
+          <h3>Built around the PCB</h3>
+          <p>The enclosure measures 156 by 128 by 42.5 mm. Its mounting positions use the PCB's 124 by 84 mm hole pattern, and the BNC openings were adjusted after comparing the case with the connector solids from the exported board model.</p>
+        </article>
+        <article>
+          <h3>Fit checks still needed</h3>
+          <p>The recorded model check found no hard clashes among the 205 available STEP solids. The USB-B connector body was missing from that export, though, so the final USB opening and cable fit are not confirmed. Fasteners, strain relief and thermal requirements also remain open.</p>
+        </article>
+      </div>
+      <p>The source models are available in STEP, STL and AutoCAD-compatible DXF formats. The enclosure is a mechanical concept, not a case that has been manufactured or approved for production.</p>
+      <div class="stm-actions">
+        <a class="button primary" href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/tree/main/enclosure" target="_blank" rel="noopener noreferrer">View enclosure CAD files</a>
+        <a class="button" href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/blob/main/enclosure/SignalForge_Enclosure_RevB_Engineering_Review.pdf" target="_blank" rel="noopener noreferrer">Mechanical drawings and review</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stm-section" id="verification">
+    <div class="container">
+      <div class="eyebrow">Testing and engineering review</div>
+      <h2>What I've verified so far</h2>
+      <p>Most of the verification has been on the design side: RTL simulation, Python tests, FPGA synthesis and place-and-route, and KiCad checks. I kept the test records and release notes in the repository so the results can be distinguished from work that still depends on a manufactured board.</p>
+      <table class="sf-table">
+        <caption>Recorded results from the December 11, 2026 engineering baseline</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>RTL, interface and end-to-end behavioral simulations</td><td>Passed for the documented test cases</td></tr>
+          <tr><td>Python protocol/unit tests</td><td>14 of 14 passed</td></tr>
+          <tr><td>50 MHz acquisition domain</td><td>53.7346 MHz final routed Fmax</td></tr>
+          <tr><td>60 MHz FTDI domain</td><td>107.7586 MHz final routed Fmax</td></tr>
+          <tr><td>KiCad electrical DRC, open connections and schematic parity</td><td>Zero findings under the saved settings</td></tr>
+          <tr><td>Enclosure fit check</td><td>No hard interference among modeled solids</td></tr>
+        </tbody>
+      </table>
+      <p>The FPGA frequency results cover <strong>internal timing only</strong>. They do not close the external ADC or FTDI setup and hold requirements. KiCad's saved rule settings also leave some categories outside the baseline DRC; the expanded review flagged one J3 footprint-filter mismatch.</p>
+      <div class="stm-verification">
+        <article>
+          <h3>Ready for further engineering review</h3>
+          <p>The repository includes the KiCad design, Gerbers, drill and placement files, RTL, testbenches, Python code, mechanical CAD and documented calculations. I also prepared a manufacturer review request and a component qualification list.</p>
+        </article>
+        <article>
+          <h3>What remains open</h3>
+          <p>Power-delivery margins and part selection need qualification. External FPGA timing and physical clock-domain crossing signoff require additional vendor evidence. A manufacturer still needs to review the stackup, process and assembly details. No physical board testing has been done.</p>
+        </article>
+      </div>
+      <p class="sf-note"><strong>Fabrication status:</strong> The current engineering release is on hold for manufacturing. This page documents the CAD, simulation and implementation work; it does not claim a functioning physical instrument.</p>
+      <div class="stm-actions">
+        <a class="button primary" href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ" target="_blank" rel="noopener noreferrer">Browse the full GitHub project</a>
+        <a class="button" href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/blob/main/closure/RELEASE_DECISION.md" target="_blank" rel="noopener noreferrer">Read the release review</a>
+        <a class="button" href="assets/signalforge/SignalForge_Portfolio_Presentation.pdf">Earlier PCB presentation</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container small">Simon Amanuel. Engineering Portfolio. <a href="index.html#electronics-embedded">Back to electronics projects</a></div></footer>
+</body>
+</html>

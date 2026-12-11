@@ -1,2 +1,22 @@
 .stm-hero .stm-render{max-width:1000px;margin:32px auto}.stm-render img,.stm-gallery img{width:100%;height:auto;object-fit:contain}.sf-flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:28px 0}.sf-flow span{border:1px solid #cbd5e1;border-radius:10px;padding:16px;background:#f8fafc;color:#19364d}.sf-support{text-align:center}.sf-table{width:100%;border-collapse:collapse;margin:24px 0}.sf-table th,.sf-table td{text-align:left;padding:14px;border-bottom:1px solid #dce4ec}.sf-table caption{text-align:left;font-weight:600;margin-bottom:14px}.sf-note{padding:20px;border-left:3px solid #285b7d;background:#f4f7fa;margin-top:24px}code{overflow-wrap:anywhere}@media(max-width:600px){.sf-flow{flex-direction:column}.sf-flow b{transform:rotate(90deg)}.stm-hero h1{font-size:42px}.stm-actions{flex-wrap:wrap}.stm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stm-disclaimer{display:block!important}.stm-disclaimer strong{display:inline}.stm-hero .container>p:not(.stm-intro){max-width:85ch}
+
+/* SignalForge digital integration and enclosure sections */
+.sf-subheading{font-size:clamp(21px,2.4vw,28px);margin:38px 0 12px;color:#172033;letter-spacing:-.025em}
+.sf-case-gallery{margin:28px 0 30px}
+.sf-case-gallery figure{background:#f3f6fa}
+.sf-case-gallery img{height:330px;object-fit:contain;background:#edf2f7}
+.sf-case-gallery figcaption{line-height:1.55}
+.stm-page .stm-section p{line-height:1.75}
+.stm-page .stm-verification{margin:24px 0}
+.stm-page .stm-verification article h3{margin:0 0 12px}
+.stm-page .sf-table{font-size:14px}
+.stm-page .sf-table th{background:#f5f8fb;color:#172033}
+.stm-page .sf-table td{vertical-align:top}
+.stm-page .sf-table td:last-child{font-weight:600;color:#28394f}
+.stm-page .stm-actions .button{white-space:normal;text-align:center}
+@media(max-width:740px){
+  .sf-case-gallery img{height:260px}
+  .stm-page .sf-table th,.stm-page .sf-table td{padding:12px 9px;font-size:12px}
+  .stm-page .nav-links{gap:10px;flex-wrap:wrap}
+}
