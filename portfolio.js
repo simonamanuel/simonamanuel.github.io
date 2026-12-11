@@ -101,7 +101,7 @@
         mv.addEventListener('error',()=>{const notice=doc.createElement('p');notice.className='model-help';notice.textContent='Model failed to load. Use the CAD download link for the original files.';host.appendChild(notice);});
         host.replaceChildren(mv);
         const notice=doc.createElement('span');notice.className='model-help';notice.textContent='Drag to rotate. Scroll or pinch to zoom.';host.appendChild(notice);
-      }catch(e){started=false;load.disabled=false;load.textContent=label;$('.model-help',host).forEach(n=>n.remove());const notice=doc.createElement('p');notice.className='model-help';notice.textContent=e.message;host.appendChild(notice);}
+      }catch(e){started=false;load.disabled=false;load.textContent=label;host.querySelectorAll('.model-help').forEach(n=>n.remove());const notice=doc.createElement('p');notice.className='model-help';notice.textContent=e.message;host.appendChild(notice);}
     });
   }
   function setupSignalforgeModel(){
