@@ -169,8 +169,8 @@
       const scored=facts.map((f,i)=>{
         let score=0;const full=input.toLowerCase();
         for(const term of f.terms){if(full.includes(term))score+=term.length>5?3:2;else if(term.split(' ').length===1&&tokens.includes(term))score+=1;}
-        if(full.includes('signalforge')&&i===2&&/(test|verif|physical|fabricat|production|working)/.test(full))score+=10;
-        if(full.includes('signalforge')&&i===1&&/(cad|3d|enclosure|housing|autocad)/.test(full))score+=10;
+        if(full.includes('signalforge')&&f.href==='signalforge.html#verification'&&/(test|verif|physical|fabricat|production|working)/.test(full))score+=10;
+        if(full.includes('signalforge')&&f.href==='signalforge.html#enclosure'&&/(cad|3d|enclosure|housing|autocad)/.test(full))score+=10;
         return {...f,score};
       }).sort((a,b)=>b.score-a.score);
       const best=scored[0];
