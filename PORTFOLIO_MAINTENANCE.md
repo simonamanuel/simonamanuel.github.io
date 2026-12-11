@@ -24,3 +24,11 @@ The guide uses a fixed set of responses grounded in the public portfolio. It is 
 ## Preview and QA
 
 Open with any static HTTP server and test multiple screen sizes. `index.html` links to assets already tracked by the repository; do not remove these originals. Images in the full-screen lightbox show real project screenshots, never generated diagrams.
+
+## SignalForge interactive visitor lab
+
+- `signalforge.html#interactive-lab` now contains a browser-only acquisition visualization. Its scoped styles and behaviour are in `signalforge-lab.css` and `signalforge-lab.js`.
+- The generated sample pattern is based on `integration/software/signalforge_host.py:simulated_frames` at 250,000 samples/s. The 256-sample display window and selectable frequencies are visitor-facing illustrative controls, not recorded hardware capture settings.
+- The bypass, four-tap and eight-tap filters implement the integer rolling-sum and signed right-shift behaviour documented in `rtl/fir_filter.v`, including zero-initialised history. The trigger crossing display is illustrative, not cycle-accurate HDL simulation.
+- Do not label these browser waveforms as FPGA measurements, production accuracy, hardware timing evidence or an actual test run. The current SignalForge manufacturing release remains blocked per `closure/RELEASE_DECISION.md` in the design repository.
+- To run dependency-free checks locally, install Node 22 or newer and run `node --test tests/*.test.cjs` at the portfolio root. GitHub Actions runs the same checks for pushes and pull requests targeting `main`.
