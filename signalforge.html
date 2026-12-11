@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="portfolio-additions.css">
   <link rel="stylesheet" href="signalforge.css">
+  <link rel="stylesheet" href="signalforge-lab.css">
 <link rel="stylesheet" href="engineering-case.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="stylesheet" href="editorial.css">
 <script defer src="portfolio.js"></script>
+<script defer src="signalforge-lab.js"></script>
 </head>
 <body class="stm-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -19,9 +21,10 @@
   <div class="container nav-inner">
     <a class="brand" href="index.html">Simon Amanuel</a>
     <div class="nav-links">
-      <a href="index.html#electronics-embedded">Electronics Projects</a>
+      <a href="index.html#work">All Projects</a>
       <a href="#architecture">System Design</a>
       <a href="#implementation">FPGA and Software</a>
+      <a href="#interactive-lab">Interactive Lab</a>
       <a href="#enclosure">3D Enclosure</a>
       <a href="#verification">Verification</a>
     </div>
@@ -123,6 +126,64 @@
     </div>
   </section>
 
+
+  <section class="stm-section sf-lab-section" id="interactive-lab" aria-labelledby="sf-lab-title">
+    <div class="container">
+      <div class="sf-lab-heading">
+        <div class="sf-lab-eyebrow">Interactive engineering study</div>
+        <h2 id="sf-lab-title">Explore the acquisition <em>signal path.</em></h2>
+        <span class="sf-lab-note">Browser simulation, not physical measurements</span>
+        <p>Change the input signal, channel, moving-average filter and trigger threshold to see how the recorded design concepts behave. This demonstration adapts the sample generator in my Python host tool and the signed integer moving-average calculations in the Verilog design. It does not run the FPGA RTL or communicate with hardware.</p>
+      </div>
+      <div class="sf-lab-shell">
+        <div class="sf-lab-toolbar" aria-label="Simulated acquisition controls">
+          <div class="sf-lab-field"><label for="sf-demo-channel">Input channel</label><select id="sf-demo-channel"><option value="A">Channel A</option><option value="B">Channel B</option></select></div>
+          <div class="sf-lab-field"><label for="sf-demo-frequency">Illustrative signal frequency</label><select id="sf-demo-frequency"><option value="1000">1 kHz</option><option value="5000">5 kHz</option><option value="10000">10 kHz</option><option value="25000">25 kHz</option></select></div>
+          <div class="sf-lab-field"><label for="sf-demo-filter">Digital filter</label><select id="sf-demo-filter"><option value="1">Bypass</option><option value="4">4-sample moving average</option><option value="8">8-sample moving average</option></select></div>
+        </div>
+        <div class="sf-lab-toolbar sf-lab-toolbar-secondary">
+          <div class="sf-lab-field"><label for="sf-demo-threshold">Raw ADC trigger threshold: <output id="sf-demo-threshold-value" for="sf-demo-threshold">2048</output> counts</label><input id="sf-demo-threshold" type="range" min="0" max="4095" step="1" value="2048"></div>
+          <div class="sf-lab-field"><label for="sf-demo-edge">Trigger edge</label><select id="sf-demo-edge"><option value="rising">Rising</option><option value="falling">Falling</option></select></div>
+          <div class="sf-lab-field"><span class="sf-lab-control-label">Nominal software sampling</span><strong>250,000 samples/s</strong></div>
+        </div>
+        <div class="sf-lab-screen">
+          <div class="sf-lab-screen-header"><strong>Simulated acquisition window</strong><div class="sf-lab-key" aria-label="Plot legend"><span><i class="sf-lab-key-raw"></i>Raw, centred</span><span><i class="sf-lab-key-filtered"></i>Filtered</span><span>Amber dashed: threshold</span></div></div>
+          <div class="sf-lab-plot">
+            <svg id="sf-demo-wave" viewBox="0 0 900 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sf-demo-svg-title sf-demo-svg-desc">
+              <title id="sf-demo-svg-title">Simulated SignalForge raw and filtered waveforms</title>
+              <desc id="sf-demo-svg-desc">A 256-sample browser-generated waveform at the simulated Python host rate. Controls change the selected channel, frequency, filter and illustrative trigger crossing.</desc>
+              <g id="sf-demo-grid"></g>
+              <line id="sf-demo-threshold-line" x1="62" x2="854" y1="151" y2="151"></line>
+              <path id="sf-demo-raw" d=""></path><path id="sf-demo-processed" d=""></path>
+              <circle id="sf-demo-trigger-marker" cx="62" cy="151" r="6" hidden></circle>
+            </svg>
+          </div>
+        </div>
+        <dl class="sf-lab-stats">
+          <div><dt>Samples displayed</dt><dd>256</dd></div>
+          <div><dt>Raw peak-to-peak</dt><dd id="sf-demo-raw-span">Calculating</dd></div>
+          <div><dt>Filtered peak-to-peak</dt><dd id="sf-demo-filtered-span">Calculating</dd></div>
+        </dl>
+        <div class="sf-lab-explanation">
+          <p id="sf-demo-trigger-status">Trigger detection requires JavaScript.</p>
+          <p id="sf-demo-live-status" role="status" aria-live="polite">JavaScript is required for the interactive plot. The source files and verification links below remain available.</p>
+          <p>For the default 1 kHz signal, Channel A is generated as <code>round(2048 + 1200 × sin(2π × 1000 × n / 250000))</code>; Channel B uses <code>4095 − A</code>. The graph shows signed counts after subtracting the 2048-count offset. The FIR model starts with zero-filled registers and applies signed arithmetic shifts. The threshold marker is an illustrative sample crossing, not a cycle-accurate RTL trigger or a measured analogue voltage.</p>
+        </div>
+      </div>
+      <nav class="sf-lab-refs" aria-label="SignalForge lab evidence">
+        <a href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/blob/main/integration/software/signalforge_host.py" target="_blank" rel="noopener noreferrer">Python sample generator ↗</a>
+        <a href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/blob/main/rtl/fir_filter.v" target="_blank" rel="noopener noreferrer">Verilog FIR implementation ↗</a>
+        <a href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/blob/main/integration/software/test_protocol.py" target="_blank" rel="noopener noreferrer">Protocol unit tests ↗</a>
+        <a href="#architecture">System architecture ↑</a>
+        <a href="#enclosure">Interactive PCB and enclosure ↑</a>
+      </nav>
+      <div class="sf-lab-release">
+        <div><h3>What the test evidence establishes</h3><p>Saved design evidence includes 14 passing host tests, internal FPGA timing results and KiCad rule checks under the recorded settings. These support the stated software and CAD verification scope. They do not demonstrate physical acquisition accuracy, completed external timing signoff or reliable real-world USB operation.</p></div>
+        <div><h3>Current release limitations</h3><ul><li>FPGA power and component qualification remain open.</li><li>Vendor-qualified ADC/FTDI external timing and physical CDC evaluation remain open.</li><li>Manufacturer stackup, assembly and DFM approvals are outstanding.</li><li>No populated PCB has been physically tested.</li></ul><p><a href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/blob/main/closure/RELEASE_DECISION.md" target="_blank" rel="noopener noreferrer">Read the December 11, 2026 release decision ↗</a></p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="stm-section" id="gallery">
     <div class="container">
       <div class="eyebrow">PCB layout</div>
@@ -209,6 +270,6 @@
     </div>
   </section>
 </main>
-<footer><div class="container small">Simon Amanuel. Engineering Portfolio. <a href="index.html#electronics-embedded">Back to electronics projects</a></div></footer>
+<footer><div class="container small">Simon Amanuel. Engineering Portfolio. <a href="index.html#work">Back to engineering projects</a></div></footer>
 </body>
 </html>
