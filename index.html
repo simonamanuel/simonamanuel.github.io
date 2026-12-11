@@ -1,503 +1,173 @@
-<!DOCTYPE html>
-
-<html lang="en">
+<!doctype html>
+<html lang="en-CA">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Simon Amanuel - Engineering Portfolio</title>
-<meta content="Engineering portfolio of Simon Amanuel, BASc Electronics Engineering, SFU. Electrical and embedded systems, industrial PLC/SCADA automation, power distribution modelling, RF/analog circuits, and engineering experience." name="description"/>
-<meta content="Simon Amanuel - Engineering Portfolio" property="og:title"/>
-<meta content="Selected engineering work in PLC/SCADA, power systems, embedded robotics, analog/RF design, and network simulation." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://simonamanuel.github.io/" property="og:url"/>
-<meta content="https://simonamanuel.github.io/og.png" property="og:image"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="Simon Amanuel - Engineering Portfolio" name="twitter:title"/>
-<meta content="SFU Electronics Engineering graduate with projects in electrical design, embedded systems and industrial controls." name="twitter:description"/>
-<meta content="https://simonamanuel.github.io/og.png" name="twitter:image"/>
-<link href="styles.css" rel="stylesheet"/>
-<link href="portfolio-additions.css" rel="stylesheet"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f0">
+  <meta name="description" content="Electrical and electronics engineering portfolio. Simon Amanuel, BASc, EIT. Projects in power systems, automation, FPGA design, embedded hardware and robotics.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simon Amanuel — Engineering Portfolio">
+  <meta property="og:description" content="Electrical design, electronics, embedded systems and industrial controls. Engineering case studies with design decisions and verification evidence.">
+  <meta property="og:image" content="https://simonamanuel.github.io/og.png">
+  <meta property="og:url" content="https://simonamanuel.github.io/">
+  <title>Simon Amanuel — Electrical and Electronics Engineer-in-Training</title>
+  <link rel="stylesheet" href="editorial.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <script src="portfolio.js" defer></script>
 </head>
-<body class="home-page">
-<a class="skip-link" href="#main-content">
-    Skip to main content
-  </a>
-<div aria-hidden="true" class="site-noise"></div>
-<!-- Navigation -->
-<nav aria-label="Main navigation">
-<div class="container nav-inner">
-<a class="brand" href="index.html">
-        Simon Amanuel
-      </a>
-<div class="nav-links">
-<a href="#projects">Projects</a>
-<a href="#experience">Experience</a>
-<a href="#capabilities">Capabilities</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</div>
-</div>
-</nav>
-<main id="main-content">
-<!-- Introduction -->
-<header class="home-hero">
-<div aria-hidden="true" class="home-grid-lines"></div>
-<div class="container home-hero-grid">
-<div class="home-hero-copy">
-<div class="home-kicker">
-<span aria-hidden="true" class="signal-dot"></span>
-            Engineering Science and Electronics Engineering
-          </div>
-<h1>Electrical engineering. <span>Electronics and embedded systems.</span></h1>
-<p class="home-lead">I graduated from Simon Fraser University with a BASc in Engineering Science, specializing in Electronics Engineering. I enjoy projects where I can design a circuit, write the control software and work through how the pieces fit together. My recent work includes PCB design, FPGA data acquisition, power-system simulation and PLC/SCADA. Through my co-op placements, I also gained experience in project controls and embedded product testing.</p>
-<div class="actions">
-<a class="button primary" href="#projects">
-              View Projects
-            </a>
-<a class="button ghost" href="#contact">
-              Contact Me
-            </a>
-</div>
-<div class="home-mini-stats">
-<div>
-<strong>08</strong>
-<span>selected projects</span>
-</div>
-<div>
-<strong>02 CO-OPS</strong>
-<span>industry experience</span>
-</div>
-<div>
-<strong>BASc</strong>
-<span>Simon Fraser University</span>
-</div>
-</div>
-</div>
-<aside aria-label="Areas of experience" class="engineering-panel">
-<div class="panel-topbar">
-<span>ENGINEERING SCIENCE</span>
-<span class="panel-status">
-<i aria-hidden="true"></i>
-              BASc · 2026
-            </span>
-</div>
-<div class="panel-core">
-<div class="panel-radar">
-<div aria-hidden="true" class="radar-ring ring-1"></div>
-<div aria-hidden="true" class="radar-ring ring-2"></div>
-<div aria-hidden="true" class="radar-ring ring-3"></div>
-<div aria-hidden="true" class="radar-cross radar-h"></div>
-<div aria-hidden="true" class="radar-cross radar-v"></div>
-<div class="radar-node n1">
-<b>ELECTRONICS</b>
-</div>
-<div class="radar-node n2">
-<b>EMBEDDED</b>
-</div>
-<div class="radar-node n3">
-<b>CONTROLS</b>
-</div>
-<div class="radar-node n4">
-<b>TESTING</b>
-</div>
-<div class="radar-center">SA</div>
-</div>
-</div>
-<div class="panel-bottom">
-<div>
-<span>01</span>
-<strong>Design</strong>
-</div>
-<div>
-<span>02</span>
-<strong>Build</strong>
-</div>
-<div>
-<span>03</span>
-<strong>Test</strong>
-</div>
-</div>
-</aside>
-</div>
-</header>
-<!-- Areas of interest -->
-<section aria-label="Areas of interest" class="role-lanes">
-<div class="container role-lanes-inner">
-<span class="role-lanes-label">
-          Areas of interest
-        </span>
-<div class="role-lanes-list">
-<span>Embedded &amp; Firmware</span>
-<span>Electronics &amp; Test</span>
-<span>Systems &amp; Controls</span>
-<span>Energy &amp; Industrial Projects</span>
-<span>Project Controls &amp; Coordination</span>
-</div>
-</div>
-</section>
-<!-- Projects: portfolio tracks, November 2026 refresh -->
-<section class="home-projects portfolio-projects" id="projects">
-  <div class="container">
-    <div class="home-section-head">
-      <div>
-        <div class="eyebrow">Selected Engineering Work</div>
-        <h2>Electrical and electronics projects</h2>
+<body class="editorial-home">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="floating-nav-shell" id="site-nav">
+    <nav class="floating-nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="Home">S<span class="wordmark-dot">.</span> Amanuel</a>
+      <div class="nav-items" id="nav-items">
+        <a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#capabilities">Expertise</a><a href="#contact">Contact</a>
       </div>
-      <p>I chose these projects to work through real engineering questions, from what happens when a power feeder trips to how an FPGA moves samples between clock domains. Each case study covers the problem, design approach, results and remaining limitations.</p>
-    </div>
-
-    <div class="portfolio-tracks" aria-label="Jump to portfolio categories">
-      <a href="#power-controls"><span class="portfolio-track-number">01</span><strong>Electrical Power &amp; Controls</strong><span aria-hidden="true">↗</span></a>
-      <a href="#electronics-embedded"><span class="portfolio-track-number">02</span><strong>Electronics &amp; Embedded Systems</strong><span aria-hidden="true">↗</span></a>
-      <a href="#additional-studies"><span class="portfolio-track-number">03</span><strong>Additional Engineering Studies</strong><span aria-hidden="true">↗</span></a>
-    </div>
-
-    <div class="portfolio-subheading">
-      <div><div class="eyebrow">Cross-disciplinary capstone</div><h3>Featured integrated system</h3></div>
-      <p>Our five-person capstone brought together embedded electronics, robotics and software.</p>
-    </div>
-    <a class="portfolio-featured" href="mailrover.html" aria-label="Explore MailRover autonomous delivery robot">
-      <div class="portfolio-featured-photo"><img src="assets/mailrover-robot.jpg" alt="MailRover autonomous parcel delivery robot" loading="lazy"/></div>
-      <div class="portfolio-featured-copy">
-        <span class="portfolio-eyebrow">01 / Capstone · Team of five</span>
-        <h3>MailRover</h3>
-        <p>Our five-person team built MailRover to explore indoor parcel delivery with secure collection. I developed the Flask interface and PIN-controlled locker workflow, then helped integrate it with navigation and hardware.</p>
-        <div class="portfolio-pills"><span>ROS 2</span><span>Embedded Integration</span><span>Motor Control</span><span>Flask</span></div>
-        <span class="portfolio-more">See the project</span>
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme"><span aria-hidden="true">◐</span></button>
+        <a class="nav-cta" href="#work">Explore work <span aria-hidden="true">↗</span></a>
+        <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-controls="nav-items" aria-expanded="false"><span class="menu-lines" aria-hidden="true"></span></button>
       </div>
-    </a>
-
-    <div class="portfolio-track" id="power-controls">
-      <div class="portfolio-subheading">
-        <div><div class="eyebrow">Track 01</div><h3>Electrical Power &amp; Industrial Automation</h3></div>
-        <p>Projects where I modeled electrical distribution and programmed industrial control systems.</p>
-      </div>
-      <div class="portfolio-card-grid">
-        <a class="portfolio-card" href="gridlab.html">
-          <div class="portfolio-card-image"><img src="assets/Overview.png" alt="GRIDLAB electrical distribution simulator" loading="lazy"/></div>
-          <div class="portfolio-card-content"><span class="portfolio-eyebrow">Power Systems · Simulation</span><h4>GRIDLAB Power Distribution Simulator</h4>
-            <p>I built GRIDLAB to see how changing loads and feeder switching affect a shared 600 V bus. It models a fictional 13.8 kV supply and 500 kVA transformer, with simulated fault response.</p>
-            <div class="portfolio-pills"><span>Python</span><span>pandapower</span><span>FastAPI</span></div>
-            <span class="portfolio-more">See the project</span></div>
-        </a>
-        <a class="portfolio-card" href="waterplant.html">
-          <div class="portfolio-card-image"><img src="assets/waterplant-scada-overview.png" alt="Ignition SCADA water treatment dashboard" loading="lazy"/></div>
-          <div class="portfolio-card-content"><span class="portfolio-eyebrow">Industrial Controls · PLC/SCADA</span><h4>Water Treatment PLC &amp; SCADA</h4>
-            <p>I built a simulated water-treatment controller to see how tank filling, pump failover and filtration interlocks behave during normal operation and faults. OpenPLC handles the logic and Ignition displays the process.</p>
-            <div class="portfolio-pills"><span>OpenPLC</span><span>IEC 61131-3</span><span>Ignition</span></div>
-            <span class="portfolio-more">See the project</span></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="portfolio-track" id="electronics-embedded">
-      <div class="portfolio-subheading">
-        <div><div class="eyebrow">Track 02</div><h3>Electronics, PCB &amp; Embedded Systems</h3></div>
-        <p>PCB and circuit designs, embedded software and signal processing projects.</p>
-      </div>
-      <div class="portfolio-card-grid portfolio-card-grid-three">
-        <a class="portfolio-card" href="signalforge.html">
-          <div class="portfolio-card-image portfolio-card-image-contain"><img src="assets/signalforge/SignalForge_3D_Top_Angled.png" alt="SignalForge six-layer FPGA data acquisition PCB" loading="lazy"></div>
-          <div class="portfolio-card-content">
-            <span class="portfolio-eyebrow">FPGA and Mixed-Signal Hardware</span>
-            <h4>SignalForge Data Acquisition System</h4>
-            <p>I designed a two-channel FPGA acquisition system to take analog signals through conversion, processing and USB transfer. The project includes a six-layer PCB, Verilog, Python tools and a 3D enclosure. It is verified in simulation, not built.</p>
-            <div class="portfolio-pills"><span>KiCad</span><span>Verilog</span><span>Python</span><span>AutoCAD</span></div>
-            <span class="portfolio-more">See the project</span>
-          </div>
-        </a>
-        <a class="portfolio-card portfolio-card-stm" href="stm32-industrial-controller.html">
-          <div class="portfolio-card-image"><img src="https://raw.githubusercontent.com/simonamanuel/STM32-Industrial-Controller/main/Images/STM32_Controller_PCB_Layout.png" alt="Four-layer STM32 industrial controller PCB layout in KiCad" loading="lazy"/></div>
-          <div class="portfolio-card-content"><span class="portfolio-eyebrow">PCB Design · CAD-stage</span><h4>STM32 Industrial Controller</h4>
-            <p>I designed a four-layer STM32 board to combine protected power, analog inputs, RS-485 and switched outputs. Its KiCad checks passed, but output-drive performance and hardware operation remain untested.</p>
-            <div class="portfolio-pills"><span>KiCad</span><span>STM32</span><span>Mixed-Signal</span></div>
-            <span class="portfolio-more">See the design</span></div>
-        </a>
-        <a class="portfolio-card" href="analog-video.html">
-          <div class="portfolio-card-image portfolio-card-image-contain"><img src="assets/ntsc-card.png" alt="Analog composite video processing circuit" loading="lazy"/></div>
-          <div class="portfolio-card-content"><span class="portfolio-eyebrow">Analog Circuit Design</span><h4>Analog Video Display</h4>
-            <p>I worked on extracting timing and brightness from NTSC composite video for an oscilloscope display. I compared LTspice simulations with measured sync and sweep waveforms.</p>
-            <div class="portfolio-pills"><span>Analog</span><span>LTspice</span><span>Oscilloscope</span></div>
-            <span class="portfolio-more">See the project</span></div>
-        </a>
-        <a class="portfolio-card" href="rf-combiner.html">
-          <div class="portfolio-card-image portfolio-card-image-contain"><img src="assets/rf-schematic.png" alt="RF Wilkinson divider and combiner schematic" loading="lazy"/></div>
-          <div class="portfolio-card-content"><span class="portfolio-eyebrow">RF Circuit Design · Simulation</span><h4>RF Signal Distribution</h4>
-            <p>I investigated whether three Wilkinson matching sections improve broadband RF matching and isolation. I compared ideal transmission lines with a microstrip model in simulation.</p>
-            <div class="portfolio-pills"><span>AWRDE</span><span>MATLAB</span><span>Microstrip</span></div>
-            <span class="portfolio-more">See the project</span></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="portfolio-track" id="additional-studies">
-      <div class="portfolio-subheading">
-        <div><div class="eyebrow">Additional Technical Studies</div><h3>Computer Networks &amp; Experimental Analysis</h3></div>
-        <p>A team simulation project on how TCP behaves when many senders share a bottleneck.</p>
-      </div>
-      <a class="portfolio-study-card" href="data-center-networks.html">
-        <div class="portfolio-study-visual"><img src="assets/network-results-goodput-fairness.jpg" alt="TCP congestion-control comparison of goodput and fairness" loading="lazy"/></div>
-        <div class="portfolio-study-copy"><span class="portfolio-eyebrow">ns-3 · C++ · Team Study</span><h4>Data Centre TCP Congestion Control</h4>
-          <p>My teammate and I studied what happens when 64 TCP senders share one bottleneck. We compared congestion-control and queue-management combinations to understand the tradeoffs between goodput, delay, loss and fairness.</p>
-          <div class="portfolio-pills"><span>64 Senders</span><span>TCP CUBIC / BBR</span><span>Queue Management</span></div>
-          <span class="portfolio-more">See the study</span></div>
-      </a>
-    </div>
+    </nav>
   </div>
-</section>
-
-<!-- Experience -->
-<section class="experience-section" id="experience">
-<div class="container">
-<div class="home-section-head">
-<div>
-<div class="eyebrow">Industry Experience</div>
-<h2>My engineering experience</h2>
-</div>
-<p>At Svante, I worked with schedules, cost reporting and project records. At Epic Safety, I tested embedded devices and the applications that communicate with them.</p>
-</div>
-<div class="experience-list">
-<!-- Svante -->
-<article class="experience-card experience-svante">
-<div class="experience-meta">
-<span class="experience-index">
-                01 / PROJECT CONTROLS
-              </span>
-<div>
-<strong>Jan 2025 to Jan 2026</strong>
-<span>Project Controls Co-op</span>
-</div>
-</div>
-<div class="experience-body">
-<div class="experience-title-row">
-<div>
-<span class="experience-role">
-                    Project Controls Co-op
-                  </span>
-<h3>Svante</h3>
-</div>
-<span class="experience-status">
-<i aria-hidden="true"></i>
-                  CARBON-CAPTURE PROJECTS
-                </span>
-</div>
-<p class="experience-summary">I supported engineering project schedules, cost reports, work breakdown structures and baseline tracking. I also worked with project managers and accounting to keep the records consistent.</p>
-<div class="experience-focus-grid">
-<div>
-<span>01</span>
-<strong>Project Records</strong>
-<p>I maintained schedules, WBS records, baselines and controlled project files in SharePoint.</p>
-</div>
-<div>
-<span>02</span>
-<strong>Costs &amp; Expenditures</strong>
-<p>I tracked labour hours and project spending, investigated cost-coding differences with accounting and helped prepare month-end reports.</p>
-</div>
-<div>
-<span>03</span>
-<strong>Reporting</strong>
-<p>I worked with Excel and Power BI reports and used Smartsheet, SharePoint and Dynamics 365 Business Central to keep project information up to date.</p>
-</div>
-</div>
-<div class="experience-signal">
-<span>Focus</span>
-                Project records, cost reporting and coordination
-                between teams.
-              </div>
-</div>
-</article>
-<!-- Epic Safety -->
-<article class="experience-card experience-epic">
-<div class="experience-meta">
-<span class="experience-index">
-                02 / PRODUCT TESTING
-              </span>
-<div>
-<strong>May 2022 to Dec 2022</strong>
-<span>Eight-month co-op</span>
-</div>
-</div>
-<div class="experience-body">
-<div class="experience-title-row">
-<div>
-<span class="experience-role">
-                    Software Test Engineer Co-op
-                  </span>
-<h3>Epic Safety</h3>
-</div>
-<span class="experience-status">
-<i aria-hidden="true"></i>
-                  CONNECTED SAFETY PRODUCTS
-                </span>
-</div>
-<p class="experience-summary">I tested security-alarm panels, communication hardware and the desktop, web and mobile applications that connect to them. Much of the work involved reproducing faults and checking fixes.</p>
-<div class="experience-focus-grid">
-<div>
-<span>01</span>
-<strong>Hardware &amp; Applications</strong>
-<p>I set up alarm panels, power supplies, communication links and client applications to check the complete system.</p>
-</div>
-<div>
-<span>02</span>
-<strong>Fault Testing</strong>
-<p>I tested alarm, power-loss and communication-failure scenarios to see whether events were transmitted and how the system recovered.</p>
-</div>
-<div>
-<span>03</span>
-<strong>Debugging &amp; Documentation</strong>
-<p>I used serial output, device logs and repeatable test steps to isolate defects and verify fixes.</p>
-</div>
-</div>
-<div class="experience-signal">
-<span>Focus</span>
-                Testing interactions between hardware, firmware,
-                communication links and applications.
-              </div>
-</div>
-</article>
-</div>
-</div>
-</section>
-<!-- Technical background -->
-<section class="capabilities-section" id="capabilities">
-<div class="container">
-<div class="home-section-head">
-<div>
-<div class="eyebrow">Technical Background</div>
-<h2>Tools and skills I've used</h2>
-</div>
-<p>These are the tools and methods I've used in coursework, independent projects and co-op work.</p>
-</div>
-<div class="capability-matrix">
-<article>
-<div class="cap-index">A1</div>
-<div aria-hidden="true" class="cap-symbol circuit-symbol">
-<i></i><i></i><i></i>
-</div>
-<h3>Electronics &amp; Electrical Foundations</h3>
-<p>Analog and digital circuit analysis; low-voltage power distribution; 7805/7905 regulation; grounding and decoupling; signal conditioning; bench instrumentation and waveform analysis.</p>
-<span>CIRCUITS / MEASUREMENT</span>
-</article>
-<article>
-<div class="cap-index">A2</div>
-<div aria-hidden="true" class="cap-symbol chip-symbol">
-<i></i><i></i><i></i><i></i>
-</div>
-<h3>Embedded &amp; Digital Systems</h3>
-<p>Python, C/C++, Verilog FPGA development, Linux embedded systems, Raspberry Pi, BeagleBone, microcontrollers, GPIO and serial interfaces.</p>
-<span>SOFTWARE / HARDWARE</span>
-</article>
-<article>
-<div class="cap-index">A3</div>
-<div aria-hidden="true" class="cap-symbol link-symbol">
-<i></i><i></i>
-</div>
-<h3>Systems Integration &amp; Controls</h3>
-<p>IEC 61131-3 Structured Text, OpenPLC, Ignition Perspective, Modbus TCP, feedback/PI control, ROS 2 interface integration, and fault/permissive logic.</p>
-<span>INTERFACES / CONTROLS</span>
-</article>
-<article>
-<div class="cap-index">A4</div>
-<div aria-hidden="true" class="cap-symbol wave-symbol">
-<i></i>
-</div>
-<h3>Testing &amp; Project Support</h3>
-<p>LTspice, pandapower, ns-3, pytest, instrumentation and bench validation, fault isolation, technical reporting, project schedules, cost tracking, and documentation.</p>
-<span>TESTING / DOCUMENTATION</span>
-</article>
-</div>
-<div class="tool-rail">
-<span>C / C++</span>
-<i aria-hidden="true"></i>
-<span>Python / Flask</span>
-<i aria-hidden="true"></i>
-<span>ROS 2</span>
-<i aria-hidden="true"></i>
-<span>Linux</span>
-<i aria-hidden="true"></i>
-<span>LTspice</span>
-<i aria-hidden="true"></i>
-<span>MATLAB</span>
-<i aria-hidden="true"></i>
-<span>AWRDE</span>
-<i aria-hidden="true"></i>
-<span>Power BI</span>
-<i aria-hidden="true"></i>
-<span>Excel / Smartsheet</span>
-</div>
-</div>
-</section>
-<!-- About -->
-<section class="home-about" id="about">
-<div class="container about-shell">
-<div class="about-code">ABOUT / 04</div>
-<div class="about-main">
-<div class="eyebrow">About</div>
-<h2>How I work</h2>
-</div>
-<div class="about-side">
-<p>I like being able to follow a design from the first calculation through to a test result. Sometimes that means checking a waveform on the bench; other times it means finding why a software model or an interface isn't behaving as expected.</p>
-<p>I try to keep useful notes as I go, especially on design choices, assumptions and problems I had to solve. I also make a point of distinguishing what I've tested from what still needs checking.</p>
-</div>
-</div>
-</section>
-<!-- Contact -->
-<section class="contact-section" id="contact">
-<div class="container contact-shell">
-<div class="contact-copy">
-<div class="eyebrow">Contact</div>
-<h2>Get in touch.</h2>
-<p>I'm interested in electrical engineering opportunities involving power systems, controls, instrumentation, embedded hardware and electrical design.</p>
-<div class="contact-actions">
-<a class="button primary" href="mailto:simanule@gmail.com">
-              Email Simon
-            </a>
-<a class="button text-link" href="https://www.linkedin.com/in/simonamanuel/" rel="noopener noreferrer" target="_blank">
-              LinkedIn ↗
-            </a>
-</div>
-</div>
-<aside aria-label="Contact details" class="contact-card">
-<div class="contact-status">
-<i aria-hidden="true"></i>
-<span>OPEN TO FULL-TIME OPPORTUNITIES</span>
-</div>
-<dl>
-<div>
-<dt>Email</dt>
-<dd>
-<a href="mailto:simanule@gmail.com">
-                  simanule@gmail.com
-                </a>
-</dd>
-</div>
-<div>
-<dt>Location</dt>
-<dd>Burnaby, British Columbia</dd>
-</div>
-</dl>
-</aside>
-</div>
-</section>
-</main>
-<!-- Footer -->
-<footer class="home-footer">
-<div class="container footer-grid">
-<div>
-<strong>Simon Amanuel</strong>
-<span>
-          BASc in Engineering Science, Electronics Engineering Option
-        </span>
-</div>
-<div class="footer-links">
-<a href="mailto:simanule@gmail.com">
-          Email
-        </a>
-<a href="https://www.linkedin.com/in/simonamanuel/" rel="noopener noreferrer" target="_blank">
-          LinkedIn
-        </a>
-</div>
-</div>
-</footer>
+  <main id="main">
+    <section class="hero section-container" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ENGINEERING PORTFOLIO <span class="small-dot"></span> VANCOUVER, BC</div>
+        <h1 id="hero-title">Thoughtful design.<br><em>Tested ideas.</em><br>Real engineering.</h1>
+        <p class="hero-intro">I’m an Electronics Engineering graduate and registered Engineer-in-Training. I work across electrical power, industrial controls, embedded systems and hardware design, with a particular interest in how a design holds up when it is tested.</p>
+        <div class="hero-links"><a class="button button-dark" href="#work">View selected projects <span aria-hidden="true">↗</span></a><a class="text-link" href="#about">More about me <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-meta"><span>BASc, Simon Fraser University</span><span>Engineer-in-Training, EGBC</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-backplate" aria-hidden="true"></div>
+        <figure class="hero-figure">
+          <img src="assets/signalforge/SignalForge_3D_Top_Angled.png" alt="Actual CAD render of my SignalForge six-layer FPGA data acquisition PCB" width="900" height="640" fetchpriority="high">
+          <figcaption><span>FIG. 01</span> SignalForge. Six-layer FPGA acquisition board. <a href="signalforge.html">View case study</a></figcaption>
+        </figure>
+        <div class="visual-stamp" aria-hidden="true"><span>DESIGN</span><span>BUILD</span><span>VERIFY</span></div>
+      </div>
+      <div class="hero-index" aria-hidden="true">01 / 06</div>
+    </section>
+    <div class="hairline section-container" aria-hidden="true"></div>
+    <section class="about section-container section-block" id="about" aria-labelledby="about-title">
+      <div class="section-aside"><span class="section-number">01</span><span class="section-label">ABOUT ME</span></div>
+      <div class="about-main">
+        <p class="section-prelude">A little about my approach</p>
+        <h2 class="display-title" id="about-title">I like knowing <em>why</em> a design works.</h2>
+        <div class="about-columns">
+          <p>My work has taken me from power distribution models and PLC control logic to multilayer PCB routing, FPGA data processing and robotics. Different disciplines, but the same approach: understand the problem, make sensible design decisions and check the results.</p>
+          <p>I earned my BASc in Electronics Engineering at Simon Fraser University in 2026 and registered as an Engineer-in-Training with Engineers and Geoscientists BC. I’ve also completed co-op work in engineering project controls and embedded product testing.</p>
+        </div>
+        <div class="about-facts"><span>Electrical power and controls</span><span>Electronics and FPGA design</span><span>Embedded and system integration</span></div>
+      </div>
+    </section>
+    <section class="work-section section-block" id="work" aria-labelledby="work-title">
+      <div class="section-container">
+        <div class="section-head section-head-border">
+          <div><span class="kicker">02 / SELECTED WORK</span><h2 class="display-title" id="work-title">Engineering <em>in practice.</em></h2></div>
+          <p>Each project records the problem, what I built, the decisions involved and what the evidence actually shows. The designs are at different stages of development.</p>
+        </div>
+        <div class="project-controls" role="group" aria-label="Filter projects by discipline">
+          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All projects <span>08</span></button>
+          <button type="button" class="filter-pill" data-filter="power" aria-pressed="false">Power and controls</button>
+          <button type="button" class="filter-pill" data-filter="hardware" aria-pressed="false">Electronics and FPGA</button>
+          <button type="button" class="filter-pill" data-filter="systems" aria-pressed="false">Robotics and systems</button>
+          <button type="button" class="filter-pill" data-filter="research" aria-pressed="false">Analysis and research</button>
+        </div>
+        <div class="project-grid" id="projects-grid">
+          <article class="project-card project-feature" data-category="hardware" data-name="SignalForge">
+            <a href="signalforge.html" class="project-visual project-visual-dark"><img src="assets/signalforge/SignalForge_3D_Top_Angled.png" loading="lazy" alt="SignalForge FPGA PCB rendered from KiCad" width="920" height="630"><span class="visual-tag">FPGA and mixed-signal design</span></a>
+            <div class="project-content"><div class="project-count">01 <span>CAD and simulation verified</span></div><h3><a href="signalforge.html">SignalForge</a></h3><p>I designed a two-channel acquisition system with an ECP5 FPGA, a six-layer PCB and a USB host interface. I also developed a desktop enclosure from the board's 3D geometry.</p><div class="project-tech"><span>KiCad</span><span>Verilog</span><span>Python</span><span>AutoCAD</span></div><details class="project-disclosure"><summary>Project overview</summary><div><p><strong>Problem:</strong> Capture and process two analogue input streams in one integrated design.</p><p><strong>Evidence:</strong> RTL and host tests, internal FPGA timing, KiCad DRC and PCB-to-enclosure CAD fit checks. Physical operation has not been tested.</p><a href="signalforge.html">Full engineering case study ↗</a></div></details><a class="card-link" href="signalforge.html">Read the case study <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card" data-category="power" data-name="GRIDLAB">
+            <a href="gridlab.html" class="project-visual"><img src="assets/Overview.png" alt="GRIDLAB simulated industrial distribution network dashboard" width="920" height="630" loading="lazy"><span class="visual-tag">Power systems</span></a>
+            <div class="project-content"><div class="project-count">02 <span>Simulation</span></div><h3><a href="gridlab.html">GRIDLAB</a></h3><p>A 13.8 kV to 600 V distribution model for exploring feeder switching, voltage, loading and simulated fault response.</p><div class="project-tech"><span>pandapower</span><span>Python</span><span>FastAPI</span></div><details class="project-disclosure"><summary>Project overview</summary><div><p><strong>Problem:</strong> Understand how a shared bus responds to changes in demand and feeder status.</p><p><strong>Evidence:</strong> Model outputs and 12 automated regression tests. Protection logic is illustrative, not relay coordination.</p><a href="gridlab.html">Full engineering case study ↗</a></div></details><a class="card-link" href="gridlab.html">Read the case study <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card" data-category="systems" data-name="MailRover">
+            <a href="mailrover.html" class="project-visual"><img src="assets/mailrover-robot.jpg" alt="Physical MailRover autonomous parcel-delivery capstone prototype" width="920" height="630" loading="lazy"><span class="visual-tag">Robotics capstone</span></a>
+            <div class="project-content"><div class="project-count">03 <span>Physical prototype demonstrated</span></div><h3><a href="mailrover.html">MailRover</a></h3><p>Our five-person team built an indoor delivery robot. I owned the Flask interface and PIN-controlled locker workflow and contributed to electrical integration.</p><div class="project-tech"><span>Flask</span><span>ROS 2</span><span>Embedded control</span></div><details class="project-disclosure"><summary>Project overview</summary><div><p><strong>Problem:</strong> Deliver parcels between indoor waypoints without compromising recipient access.</p><p><strong>Evidence:</strong> Physical prototype and final integrated demonstration. Work beyond the interface and access control was collaborative.</p><a href="mailrover.html">Final demonstration and case study ↗</a></div></details><a class="card-link" href="mailrover.html">Read the case study <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card" data-category="power" data-name="Water Treatment PLC and SCADA">
+            <a href="waterplant.html" class="project-visual"><img src="assets/waterplant-scada-overview.png" alt="Ignition SCADA dashboard for simulated water treatment process" width="920" height="630" loading="lazy"><span class="visual-tag">Industrial automation</span></a>
+            <div class="project-content"><div class="project-count">04 <span>Software commissioned</span></div><h3><a href="waterplant.html">Water Treatment PLC and SCADA</a></h3><p>A simulated plant with duty/standby pumps, tank controls, filtration interlocks and a live Ignition operator interface.</p><div class="project-tech"><span>OpenPLC</span><span>Structured Text</span><span>Ignition</span></div><details class="project-disclosure"><summary>Project overview</summary><div><p><strong>Problem:</strong> Maintain safe process sequencing when levels, demand and faults change.</p><p><strong>Evidence:</strong> Simulated startup, pump takeover, alarm and pressure tests. No field I/O or physical pumps.</p><a href="waterplant.html">Full engineering case study ↗</a></div></details><a class="card-link" href="waterplant.html">Read the case study <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card" data-category="hardware" data-name="STM32 Industrial Controller">
+            <a href="stm32-industrial-controller.html" class="project-visual"><img src="https://raw.githubusercontent.com/simonamanuel/STM32-Industrial-Controller/main/Images/STM32_Controller_PCB_Layout.png" alt="Actual STM32 industrial controller PCB layout" width="920" height="630" loading="lazy"><span class="visual-tag">Electronics design</span></a>
+            <div class="project-content"><div class="project-count">05 <span>CAD verified</span></div><h3><a href="stm32-industrial-controller.html">STM32 Industrial Controller</a></h3><p>A four-layer board combining protected DC power, two analogue inputs, RS-485 and switched actuator channels.</p><div class="project-tech"><span>KiCad</span><span>STM32</span><span>RS-485</span></div><details class="project-disclosure"><summary>Project overview</summary><div><p><strong>Problem:</strong> Integrate common industrial sensor and actuator interfaces on one controller PCB.</p><p><strong>Evidence:</strong> Schematic and PCB rule checks. Output-drive qualification and physical testing remain open.</p><a href="stm32-industrial-controller.html">Full engineering case study ↗</a></div></details><a class="card-link" href="stm32-industrial-controller.html">Read the case study <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card" data-category="hardware" data-name="Analog Video Display">
+            <a href="analog-video.html" class="project-visual"><img src="assets/ntsc-card.png" alt="LTspice analogue composite video processing circuit" width="920" height="630" loading="lazy"><span class="visual-tag">Analogue circuit design</span></a>
+            <div class="project-content"><div class="project-count">06 <span>Bench tested</span></div><h3><a href="analog-video.html">Analog Video Display</a></h3><p>NTSC timing extraction, sweep generation and brightness-control circuits, checked in LTspice and on the bench.</p><div class="project-tech"><span>LTspice</span><span>Oscilloscope</span><span>Analogue</span></div><details class="project-disclosure"><summary>Project overview</summary><div><p><strong>Problem:</strong> Recover timing and brightness from a composite-video signal.</p><p><strong>Evidence:</strong> Bench waveforms, including horizontal timing near the 15.734 kHz target.</p><a href="analog-video.html">Full engineering case study ↗</a></div></details><a class="card-link" href="analog-video.html">Read the case study <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card" data-category="research" data-name="RF Signal Distribution">
+            <a href="rf-combiner.html" class="project-visual"><img src="assets/rf-schematic.png" alt="Actual Wilkinson RF divider circuit schematic" width="920" height="630" loading="lazy"><span class="visual-tag">RF and microwave design</span></a>
+            <div class="project-content"><div class="project-count">07 <span>Simulation</span></div><h3><a href="rf-combiner.html">RF Signal Distribution</a></h3><p>A three-section Wilkinson divider and combiner, developed through impedance calculations and S-parameter simulations.</p><div class="project-tech"><span>AWRDE</span><span>MATLAB</span><span>Microstrip</span></div><details class="project-disclosure"><summary>Project overview</summary><div><p><strong>Problem:</strong> Improve matching and output isolation over a wider frequency range.</p><p><strong>Evidence:</strong> Ideal-circuit and microstrip simulation comparisons. No RF hardware measurements.</p><a href="rf-combiner.html">Full engineering case study ↗</a></div></details><a class="card-link" href="rf-combiner.html">Read the case study <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card" data-category="research" data-name="Data Centre Congestion Control">
+            <a href="data-center-networks.html" class="project-visual"><img src="assets/network-results-goodput-fairness.jpg" alt="Actual ns-3 TCP goodput and fairness results" width="920" height="630" loading="lazy"><span class="visual-tag">Network simulation</span></a>
+            <div class="project-content"><div class="project-count">08 <span>Team simulation study</span></div><h3><a href="data-center-networks.html">Data Centre Congestion Control</a></h3><p>A two-person ns-3 study of 64-sender TCP incast, comparing congestion control and queue disciplines.</p><div class="project-tech"><span>ns-3</span><span>C++</span><span>TCP</span></div><details class="project-disclosure"><summary>Project overview</summary><div><p><strong>Problem:</strong> Compare throughput, delay, loss and fairness when many senders share a bottleneck.</p><p><strong>Evidence:</strong> Six simulated configurations with numerical results, not physical network measurements.</p><a href="data-center-networks.html">Full engineering case study ↗</a></div></details><a class="card-link" href="data-center-networks.html">Read the case study <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
+        <div class="project-empty" id="project-empty" hidden>No projects in this category.</div>
+      </div>
+    </section>
+    <section class="model-lab section-container section-block" id="model-lab" aria-labelledby="lab-title">
+      <div class="lab-intro"><div><span class="kicker">ENGINEERING DETAIL / SIGNALFORGE</span><h2 class="display-title" id="lab-title">A closer <em>look.</em></h2><p>Explore web-optimised models derived from the SignalForge PCB STEP assembly and enclosure CAD. The PCB view uses simplified component envelopes and is not a manufacturing inspection tool.</p></div><a class="text-link" href="signalforge.html#enclosure">Read the mechanical case study ↗</a></div>
+      <div class="lab-layout"><div class="lab-view" id="model-view-host"><img src="assets/signalforge/SignalForge_Enclosure_RevB_Exploded.jpg" alt="SignalForge Rev B enclosure with removable lid separated" loading="lazy"><div class="lab-load"><span>INTERACTIVE CAD VIEW</span><p>Models load only when requested.</p><button type="button" class="button button-light" id="load-model">Open 3D model ↗</button></div></div>
+        <div class="lab-panel"><div class="panel-index">01 / 03</div><h3>SignalForge<br>Rev B enclosure</h3><p>Designed around the 140 × 100 mm PCB, its mounting holes and the available connector geometry. The USB opening still needs a final fit check.</p><div class="model-choices" role="group" aria-label="Choose 3D model"><button type="button" class="model-choice is-selected" data-model="enclosure" aria-pressed="true">Enclosure, closed</button><button type="button" class="model-choice" data-model="exploded" aria-pressed="false">Enclosure, exploded</button><button type="button" class="model-choice" data-model="pcb" aria-pressed="false">PCB assembly</button></div><a href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/tree/main/enclosure" target="_blank" rel="noopener noreferrer" class="subtle-link">Download STEP, STL and DXF files ↗</a></div>
+      </div>
+    </section>
+    <section class="experience-section section-block" id="experience" aria-labelledby="experience-title"><div class="section-container">
+      <div class="section-head section-head-border"><div><span class="kicker">03 / PROFESSIONAL EXPERIENCE</span><h2 class="display-title" id="experience-title">Work that shaped <em>my practice.</em></h2></div><p>Engineering co-op experience across project controls and embedded product verification. Expand each role for responsibilities and methods used.</p></div>
+      <div class="timeline">
+        <details class="timeline-entry" open><summary><span class="timeline-period">2025 – 2026</span><span class="timeline-position"><strong>Project Controls Co-op</strong><small>Svante, carbon capture projects</small></span><span class="timeline-icon" aria-hidden="true">+</span></summary><div class="timeline-expanded"><p>I supported engineering schedules, work breakdown structures, project baselines and monthly cost reporting. I tracked labour hours and expenditures, investigated cost-coding differences and worked with project managers and finance on reporting.</p><div class="timeline-tags"><span>Scheduling and WBS</span><span>Cost tracking</span><span>Power BI</span><span>Excel</span><span>SharePoint</span></div></div></details>
+        <details class="timeline-entry"><summary><span class="timeline-period">2022</span><span class="timeline-position"><strong>Software Test Engineer Co-op</strong><small>Epic Safety, connected safety products</small></span><span class="timeline-icon" aria-hidden="true">+</span></summary><div class="timeline-expanded"><p>I tested security-alarm control panels, embedded communication hardware and their connected applications. I configured test environments, reproduced power and communication faults, inspected logs and checked fixes through regression testing.</p><div class="timeline-tags"><span>Embedded testing</span><span>Hardware interfaces</span><span>Fault isolation</span><span>Regression tests</span></div></div></details>
+      </div>
+    </div></section>
+    <section class="capabilities-section section-block" id="capabilities" aria-labelledby="capabilities-title"><div class="section-container">
+      <div class="section-head section-head-border"><div><span class="kicker">04 / ENGINEERING CAPABILITIES</span><h2 class="display-title" id="capabilities-title">Breadth, backed by <em>projects.</em></h2></div><p>I’ve grouped the areas I work in by engineering discipline. Each one links to examples rather than a self-assigned proficiency score.</p></div>
+      <div class="capability-list">
+        <div class="capability"><span>01</span><div><h3>Electrical power and distribution</h3><p>Load-flow models, feeder switching, voltage and loading analysis.</p><a href="gridlab.html">GRIDLAB ↗</a></div></div>
+        <div class="capability"><span>02</span><div><h3>Protection and control</h3><p>Simulated trip and isolation logic, permissives and fault handling. Not relay commissioning.</p><a href="gridlab.html">GRIDLAB ↗</a> <a href="waterplant.html">Water Treatment ↗</a></div></div>
+        <div class="capability"><span>03</span><div><h3>Industrial automation and instrumentation</h3><p>IEC 61131-3 Structured Text, pump sequencing, 4–20 mA scaling, SCADA and Modbus.</p><a href="waterplant.html">Water Treatment ↗</a></div></div>
+        <div class="capability"><span>04</span><div><h3>Electronics and PCB design</h3><p>Mixed-signal interfaces, power conversion, board layout and CAD rule checks.</p><a href="signalforge.html">SignalForge ↗</a> <a href="stm32-industrial-controller.html">STM32 ↗</a></div></div>
+        <div class="capability"><span>05</span><div><h3>Embedded systems and firmware</h3><p>Python, C/C++, microcontroller interfaces, Linux embedded devices and GPIO integration.</p><a href="mailrover.html">MailRover ↗</a> <a href="stm32-industrial-controller.html">STM32 ↗</a></div></div>
+        <div class="capability"><span>06</span><div><h3>FPGA and signal processing</h3><p>Verilog, ADC capture, clock-domain crossing, triggering, FIR and FFT processing.</p><a href="signalforge.html">SignalForge ↗</a></div></div>
+        <div class="capability"><span>07</span><div><h3>Robotics and system integration</h3><p>ROS 2 interfaces, delivery-state logic, actuation and integrated debugging.</p><a href="mailrover.html">MailRover ↗</a></div></div>
+        <div class="capability"><span>08</span><div><h3>Engineering testing and verification</h3><p>RTL simulation, Python tests, LTspice, oscilloscope measurements and commissioning exercises.</p><a href="signalforge.html">SignalForge ↗</a> <a href="analog-video.html">Analog Video ↗</a></div></div>
+        <div class="capability"><span>09</span><div><h3>Computer-aided design</h3><p>KiCad PCB and mechanical CAD work in AutoCAD for Mac. Industrial electrical drafting remains in progress.</p><a href="signalforge.html#enclosure">Enclosure CAD ↗</a></div></div>
+        <div class="capability"><span>10</span><div><h3>Documentation and project controls</h3><p>Engineering drawings, reports, release notes, schedules and cost-control records.</p><a href="signalforge.html#verification">Verification evidence ↗</a></div></div>
+      </div>
+    </div></section>
+    <section class="credentials-section section-block" id="credentials" aria-labelledby="credentials-title"><div class="section-container">
+      <div class="section-head"><div><span class="kicker">05 / EDUCATION AND CREDENTIALS</span><h2 class="display-title" id="credentials-title">A foundation for <em>what’s next.</em></h2></div></div>
+      <div class="credential-grid"><article><span class="credential-index">EDUCATION</span><h3>Bachelor of Applied Science</h3><p>Engineering Science, Electronics Engineering Option</p><p>Simon Fraser University, 2026</p><span class="credential-foot">Co-operative Education</span></article><article><span class="credential-index">PROFESSIONAL REGISTRATION</span><h3>Engineer-in-Training</h3><p>Registered with Engineers and Geoscientists BC</p><p>Effective October 27, 2026</p><span class="credential-foot">EIT status, not a P.Eng. licence</span></article></div>
+    </div></section>
+    <section class="documents-section section-block" id="documents" aria-labelledby="documents-title"><div class="section-container">
+      <div class="section-head section-head-border"><div><span class="kicker">TECHNICAL DOCUMENTATION</span><h2 class="display-title" id="documents-title">The work <em>behind the work.</em></h2></div><p>Source files, design reviews and test reports are linked wherever available. I’ve kept the older PCB case study as an archived document rather than presenting it as the latest full-system review.</p></div>
+      <div class="document-list">
+        <a href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ" target="_blank" rel="noopener noreferrer"><span>01</span><strong>SignalForge project repository</strong><small>RTL, PCB, host software and verification</small><b aria-hidden="true">↗</b></a>
+        <a href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/tree/main/enclosure" target="_blank" rel="noopener noreferrer"><span>02</span><strong>SignalForge enclosure design files</strong><small>STEP, STL, DXF and mechanical review</small><b aria-hidden="true">↗</b></a>
+        <a href="assets/signalforge/SignalForge_Engineering_Case_Study.pdf" download><span>03</span><strong>SignalForge PCB engineering case study</strong><small>PDF, earlier PCB-stage document</small><b aria-hidden="true">↓</b></a>
+        <a href="https://github.com/simonamanuel/SignalForge_FPGA_DAQ/blob/main/closure/RELEASE_DECISION.md" target="_blank" rel="noopener noreferrer"><span>04</span><strong>SignalForge engineering release review</strong><small>Pre-fabrication decisions and open risks</small><b aria-hidden="true">↗</b></a>
+        <a href="https://github.com/simonamanuel/STM32-Industrial-Controller" target="_blank" rel="noopener noreferrer"><span>05</span><strong>STM32 controller source and drawings</strong><small>KiCad, manufacturing exports and design notes</small><b aria-hidden="true">↗</b></a>
+        <a href="mailto:simanule@gmail.com?subject=R%C3%A9sum%C3%A9%20request"><span>06</span><strong>Résumé</strong><small>Available on request; no public file currently hosted</small><b aria-hidden="true">↗</b></a>
+      </div>
+    </div></section>
+    <section class="contact-section section-block" id="contact" aria-labelledby="contact-title"><div class="section-container contact-inner"><div><span class="kicker">06 / CONTACT</span><h2 class="display-title" id="contact-title">Have an engineering<br><em>problem in mind?</em></h2><p>I’m interested in early-career electrical engineering opportunities, particularly in power systems, controls, instrumentation and electronics design.</p><a class="button button-light" href="mailto:simanule@gmail.com">Email me <span aria-hidden="true">↗</span></a></div><div class="contact-details"><span>LOCATION</span><p>Burnaby, British Columbia</p><span>PROFESSIONAL PROFILE</span><p><a href="https://www.linkedin.com/in/simonamanuel/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p><span>PROJECT SOURCE</span><p><a href="https://github.com/simonamanuel" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="section-container footer-inner"><a href="#top" class="wordmark">S<span class="wordmark-dot">.</span> Amanuel</a><span>Engineering portfolio. Built with care and kept current.</span><a href="#top">Back to top ↑</a></div></footer>
+  <div class="assistant-widget" data-assistant>
+    <button class="assistant-launch" type="button" aria-label="Open portfolio guide" aria-expanded="false" aria-controls="assistant-panel"><span class="assistant-orb" aria-hidden="true">✳</span> Ask about my work</button>
+    <section class="assistant-panel" id="assistant-panel" role="dialog" aria-modal="false" aria-label="Portfolio project guide" hidden>
+      <div class="assistant-head"><div><small>PORTFOLIO GUIDE</small><strong>Questions about my work</strong></div><button type="button" class="assistant-close" aria-label="Close guide">×</button></div>
+      <div class="assistant-transcript" role="log" aria-live="polite" aria-relevant="additions"><p class="assistant-message">Hi. I can point you to documented projects, skills, testing and experience. My answers come from the portfolio, not a live AI model.</p></div>
+      <div class="assistant-suggestions"><button type="button" data-question="What did you do on MailRover?">MailRover</button><button type="button" data-question="Which projects use FPGA?">FPGA projects</button><button type="button" data-question="Is SignalForge physically tested?">Verification</button></div>
+      <form class="assistant-form"><label class="visually-hidden" for="assistant-question">Ask a portfolio question</label><input id="assistant-question" maxlength="240" placeholder="Ask about a project or skill" autocomplete="off"><button type="submit" aria-label="Send question">↗</button></form>
+      <p class="assistant-disclosure">Offline project guide. No questions are sent to a server. For unanswered questions, please contact me.</p>
+    </section>
+  </div>
+  <div class="lightbox" id="site-lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer"><button type="button" class="lightbox-close" aria-label="Close image viewer">×</button><button type="button" class="lightbox-prev" aria-label="Previous image">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lightbox-next" aria-label="Next image">›</button></div>
 </body>
 </html>
