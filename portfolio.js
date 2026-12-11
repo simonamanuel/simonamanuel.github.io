@@ -25,7 +25,7 @@
     if(!home){
       const oldNav = $('body > nav');
       if(oldNav){
-        const sectionNames = [['engineering-brief','Problem'],['architecture','Design'],['system','System'],['work','Work'],['controls','Control'],['implementation','Implementation'],['enclosure','Enclosure'],['testing','Testing'],['proof','Testing'],['verification','Verification'],['results','Results'],['final-demo','Final demo']];
+        const sectionNames = [['engineering-brief','Problem'],['architecture','Design'],['interactive-lab','Lab'],['system','System'],['work','Work'],['controls','Control'],['implementation','Implementation'],['enclosure','Enclosure'],['testing','Testing'],['proof','Testing'],['verification','Verification'],['results','Results'],['final-demo','Final demo']];
         const links = sectionNames.filter(([id])=>!!doc.getElementById(id)).slice(0,4);
         const shell=doc.createElement('div');shell.className='floating-nav-shell';shell.id='site-nav';
         oldNav.parentNode.insertBefore(shell, oldNav);shell.appendChild(oldNav);
@@ -131,6 +131,7 @@
   }
 
   const facts=[
+    {terms:['signalforge interactive lab','signal processing demo','waveform demo','moving average','ma4','ma8','interactive acquisition'],answer:'The SignalForge case study includes a browser-only acquisition demonstration adapted from the verified project source: the Python host sample generator and signed Verilog moving-average filter. You can choose a channel, input frequency, filter and illustrative trigger threshold. It is a software visualization, not live FPGA hardware, a cycle-accurate RTL run or physical measurements.',label:'Open the SignalForge interactive lab',href:'signalforge.html#interactive-lab'},
     {terms:['signalforge','fpga','verilog','adc','fft','ftdi','usb','clock domain','digital signal','dsp'],answer:'SignalForge combines two BNC inputs, analogue conditioning, an ADS7253 ADC, ECP5 FPGA, FT232H USB and Python host tools. The Verilog design includes capture, triggering, filtering, FFT and clock-domain FIFO transfer. RTL and host tests passed in simulation; the board is not fabricated.',label:'SignalForge engineering case study',href:'signalforge.html'},
     {terms:['enclosure','housing','autocad','cad','mechanical','3d model','step','stl'],answer:'The SignalForge Rev B enclosure uses a 156 × 128 × 42.5 mm case with removable lid and mounting posts for the 140 × 100 mm PCB. Actual CAD models were used to reposition BNC openings. The USB connector body was missing from the fit model, so that opening still needs validation.',label:'SignalForge enclosure CAD',href:'signalforge.html#enclosure'},
     {terms:['fabricated','manufacture','physical test','tested signalforge','production','is signalforge','verified','verification'],answer:'SignalForge has passed documented simulation, FPGA internal timing, Python tests and saved KiCad checks. It has not been fabricated or physically tested. External ADC/FTDI timing, power-delivery and manufacturer reviews remain open.',label:'SignalForge verification and limitations',href:'signalforge.html#verification'},
