@@ -143,7 +143,7 @@
         <div class="eyebrow">Selected Engineering Work</div>
         <h2>Electrical and electronics projects</h2>
       </div>
-      <p>These are the projects I've worked on in hardware, software and electrical systems. Each page explains what I built or tested and where the work stands today.</p>
+      <p>I chose these projects to work through real engineering questions, from what happens when a power feeder trips to how an FPGA moves samples between clock domains. Each case study covers the problem, design approach, results and remaining limitations.</p>
     </div>
 
     <div class="portfolio-tracks" aria-label="Jump to portfolio categories">
@@ -161,7 +161,7 @@
       <div class="portfolio-featured-copy">
         <span class="portfolio-eyebrow">01 / Capstone · Team of five</span>
         <h3>MailRover</h3>
-        <p>Our five-person team built a robot to deliver parcels indoors. I worked mainly on the Flask interface and PIN-controlled lockers, and helped integrate the navigation and electrical systems.</p>
+        <p>Our five-person team built MailRover to explore indoor parcel delivery with secure collection. I developed the Flask interface and PIN-controlled locker workflow, then helped integrate it with navigation and hardware.</p>
         <div class="portfolio-pills"><span>ROS 2</span><span>Embedded Integration</span><span>Motor Control</span><span>Flask</span></div>
         <span class="portfolio-more">See the project</span>
       </div>
@@ -176,14 +176,14 @@
         <a class="portfolio-card" href="gridlab.html">
           <div class="portfolio-card-image"><img src="assets/Overview.png" alt="GRIDLAB electrical distribution simulator" loading="lazy"/></div>
           <div class="portfolio-card-content"><span class="portfolio-eyebrow">Power Systems · Simulation</span><h4>GRIDLAB Power Distribution Simulator</h4>
-            <p>I modeled a 25 kV to 600 V distribution system with three feeders and built controls for changing loads, switching feeders and simulating fault response.</p>
+            <p>I built GRIDLAB to see how changing loads and feeder switching affect a shared 600 V bus. It models a fictional 13.8 kV supply and 500 kVA transformer, with simulated fault response.</p>
             <div class="portfolio-pills"><span>Python</span><span>pandapower</span><span>FastAPI</span></div>
             <span class="portfolio-more">See the project</span></div>
         </a>
         <a class="portfolio-card" href="waterplant.html">
           <div class="portfolio-card-image"><img src="assets/waterplant-scada-overview.png" alt="Ignition SCADA water treatment dashboard" loading="lazy"/></div>
           <div class="portfolio-card-content"><span class="portfolio-eyebrow">Industrial Controls · PLC/SCADA</span><h4>Water Treatment PLC &amp; SCADA</h4>
-            <p>I programmed the tank, pumps and filtration interlocks in OpenPLC and connected the simulated process to an Ignition dashboard over Modbus TCP.</p>
+            <p>I built a simulated water-treatment controller to see how tank filling, pump failover and filtration interlocks behave during normal operation and faults. OpenPLC handles the logic and Ignition displays the process.</p>
             <div class="portfolio-pills"><span>OpenPLC</span><span>IEC 61131-3</span><span>Ignition</span></div>
             <span class="portfolio-more">See the project</span></div>
         </a>
@@ -201,7 +201,7 @@
           <div class="portfolio-card-content">
             <span class="portfolio-eyebrow">FPGA and Mixed-Signal Hardware</span>
             <h4>SignalForge Data Acquisition System</h4>
-            <p>I designed the six-layer PCB, developed and simulated the FPGA acquisition and processing path, built Python host tools and worked on a desktop enclosure in AutoCAD. The design is documented and verified in simulation; the board has not been built.</p>
+            <p>I designed a two-channel FPGA acquisition system to take analog signals through conversion, processing and USB transfer. The project includes a six-layer PCB, Verilog, Python tools and a 3D enclosure. It is verified in simulation, not built.</p>
             <div class="portfolio-pills"><span>KiCad</span><span>Verilog</span><span>Python</span><span>AutoCAD</span></div>
             <span class="portfolio-more">See the project</span>
           </div>
@@ -209,21 +209,21 @@
         <a class="portfolio-card portfolio-card-stm" href="stm32-industrial-controller.html">
           <div class="portfolio-card-image"><img src="https://raw.githubusercontent.com/simonamanuel/STM32-Industrial-Controller/main/Images/STM32_Controller_PCB_Layout.png" alt="Four-layer STM32 industrial controller PCB layout in KiCad" loading="lazy"/></div>
           <div class="portfolio-card-content"><span class="portfolio-eyebrow">PCB Design · CAD-stage</span><h4>STM32 Industrial Controller</h4>
-            <p>I designed a four-layer STM32 controller with regulated power, analog sensing, RS-485 and two switched outputs. The CAD checks passed; I haven't built the board.</p>
+            <p>I designed a four-layer STM32 board to combine protected power, analog inputs, RS-485 and switched outputs. Its KiCad checks passed, but output-drive performance and hardware operation remain untested.</p>
             <div class="portfolio-pills"><span>KiCad</span><span>STM32</span><span>Mixed-Signal</span></div>
             <span class="portfolio-more">See the design</span></div>
         </a>
         <a class="portfolio-card" href="analog-video.html">
           <div class="portfolio-card-image portfolio-card-image-contain"><img src="assets/ntsc-card.png" alt="Analog composite video processing circuit" loading="lazy"/></div>
           <div class="portfolio-card-content"><span class="portfolio-eyebrow">Analog Circuit Design</span><h4>Analog Video Display</h4>
-            <p>I designed and tested analog circuits that extract NTSC timing and generate oscilloscope sweep signals, using LTspice and bench measurements.</p>
+            <p>I worked on extracting timing and brightness from NTSC composite video for an oscilloscope display. I compared LTspice simulations with measured sync and sweep waveforms.</p>
             <div class="portfolio-pills"><span>Analog</span><span>LTspice</span><span>Oscilloscope</span></div>
             <span class="portfolio-more">See the project</span></div>
         </a>
         <a class="portfolio-card" href="rf-combiner.html">
           <div class="portfolio-card-image portfolio-card-image-contain"><img src="assets/rf-schematic.png" alt="RF Wilkinson divider and combiner schematic" loading="lazy"/></div>
           <div class="portfolio-card-content"><span class="portfolio-eyebrow">RF Circuit Design · Simulation</span><h4>RF Signal Distribution</h4>
-            <p>I compared and optimized a three-section Wilkinson RF divider, then modeled the transmission lines as microstrip and checked the simulated S-parameters.</p>
+            <p>I investigated whether three Wilkinson matching sections improve broadband RF matching and isolation. I compared ideal transmission lines with a microstrip model in simulation.</p>
             <div class="portfolio-pills"><span>AWRDE</span><span>MATLAB</span><span>Microstrip</span></div>
             <span class="portfolio-more">See the project</span></div>
         </a>
@@ -238,7 +238,7 @@
       <a class="portfolio-study-card" href="data-center-networks.html">
         <div class="portfolio-study-visual"><img src="assets/network-results-goodput-fairness.jpg" alt="TCP congestion-control comparison of goodput and fairness" loading="lazy"/></div>
         <div class="portfolio-study-copy"><span class="portfolio-eyebrow">ns-3 · C++ · Team Study</span><h4>Data Centre TCP Congestion Control</h4>
-          <p>My teammate and I compared six TCP and queue-management combinations in ns-3, measuring goodput, completion time, packet loss and fairness under synchronized traffic.</p>
+          <p>My teammate and I studied what happens when 64 TCP senders share one bottleneck. We compared congestion-control and queue-management combinations to understand the tradeoffs between goodput, delay, loss and fairness.</p>
           <div class="portfolio-pills"><span>64 Senders</span><span>TCP CUBIC / BBR</span><span>Queue Management</span></div>
           <span class="portfolio-more">See the study</span></div>
       </a>

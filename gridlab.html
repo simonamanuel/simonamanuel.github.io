@@ -2,7 +2,8 @@
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="GRIDLAB is my Python power distribution simulator for experimenting with feeder loading, switching and fault response." name="description"/>
-<title>GRIDLAB Power Distribution Simulator - Simon Amanuel</title><link href="styles.css" rel="stylesheet"/></head>
+<title>GRIDLAB Power Distribution Simulator - Simon Amanuel</title><link href="styles.css" rel="stylesheet"/><link rel="stylesheet" href="engineering-case.css">
+</head>
 <body class="gridlab-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <nav aria-label="Main navigation"><div class="container nav-inner"><a class="brand" href="index.html">Simon Amanuel</a><div class="nav-links"><a href="index.html#projects">Projects</a><a href="#system">System</a><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#testing">Testing</a><a href="#source">Source Code</a></div></div></nav>
@@ -14,8 +15,23 @@
 <div class="actions"><a class="button primary" href="https://github.com/simonamanuel/gridlab_power_distribution" rel="noopener noreferrer" target="_blank">View GitHub Repository</a><a class="button" href="index.html#projects">Back to Projects</a></div>
 <figure class="gridlab-figure"><img alt="Actual GRIDLAB dashboard showing the interactive 3D site model, three feeders, load controls and power system measurements" src="assets/Overview.png"/><figcaption>GRIDLAB v1.7 running locally: interactive 3D site model, feeder controls and electrical measurements.</figcaption></figure>
 </div></header>
-<section id="system"><div class="container"><div class="section-heading"><div class="eyebrow">01 / System overview</div><h2>Three feeders on a 600 V bus</h2><p>I modeled a 25 kV to 600 V transformer feeding a main bus with separate manufacturing, commercial and EV charging loads. Each feeder can be switched independently.</p></div>
-<div class="gridlab-feature-grid"><article class="gridlab-feature"><h3>Supply &amp; transformer</h3><p>A 25 kV to 600 V transformer feeds the main bus in the simulation.</p></article><article class="gridlab-feature"><h3>Controllable feeders</h3><p>I can connect or isolate each feeder separately and see how the network changes.</p></article><article class="gridlab-feature"><h3>Load variations</h3><p>The load controls change active and reactive power demand so I can compare bus voltage and feeder loading.</p></article></div></div></section>
+<section class="case-brief" id="engineering-brief" aria-labelledby="engineering-brief-heading">
+  <div class="container">
+    <div class="case-brief-header">
+      <div class="eyebrow">Problem and design approach</div>
+      <h2 id="engineering-brief-heading">Why I built a distribution simulator</h2>
+      <p class="case-brief-intro">I wanted a practical way to explore what happens to a shared industrial bus when the loads change or a feeder is taken out of service, without treating an example model as an actual plant study.</p>
+    </div>
+    <div class="case-brief-grid">
+      <article><h3>The engineering question</h3><p>If manufacturing, commercial and EV charging loads share one transformer, how do feeder switching and demand changes affect bus voltage, loading and available power? What should an operator see when a simulated fault isolates one of those feeders?</p></article>
+      <article><h3>Model boundaries</h3><p>The published Python model uses a fictional 13.8 kV supply, a 500 kVA transformer and a 600 V main bus with three radial feeders. It assumes balanced steady-state operation and example impedances, not measured utility equipment data.</p></article>
+      <article><h3>How I built it</h3><p>I used pandapower to solve the power flow and FastAPI to connect the calculations to feeder switches, load controls and a browser dashboard. I added simplified fault studies and application-level trip states, then wrote regression tests for the main operating scenarios.</p></article>
+    </div>
+    <p class="case-brief-decision"><strong>Engineering judgment:</strong> I deliberately kept the trip decisions at the software-model level. The fault examples help show what happens when a feeder opens, but they do not demonstrate protective relay coordination, interrupting duty or arc-flash performance. The 12 automated tests check selected model behavior, not the accuracy of a real installation.</p>
+  </div>
+</section>
+<section id="system"><div class="container"><div class="section-heading"><div class="eyebrow">01 / System overview</div><h2>Three feeders on a 600 V bus</h2><p>I modeled a 13.8 kV to 600 V transformer feeding a main bus with separate manufacturing, commercial and EV charging loads. Each feeder can be switched independently.</p></div>
+<div class="gridlab-feature-grid"><article class="gridlab-feature"><h3>Supply &amp; transformer</h3><p>A 13.8 kV to 600 V transformer feeds the main bus in the simulation.</p></article><article class="gridlab-feature"><h3>Controllable feeders</h3><p>I can connect or isolate each feeder separately and see how the network changes.</p></article><article class="gridlab-feature"><h3>Load variations</h3><p>The load controls change active and reactive power demand so I can compare bus voltage and feeder loading.</p></article></div></div></section>
 <section id="features"><div class="container"><div class="section-heading"><div class="eyebrow">02 / Implementation</div><h2>Load flow and simulated fault response</h2></div>
 <div class="gridlab-feature-grid"><article class="gridlab-feature"><h3>Load-flow analysis</h3><p>I used pandapower to calculate steady-state bus voltages, active and reactive power, and feeder loading.</p></article><article class="gridlab-feature"><h3>Fault scenarios</h3><p>I added three-phase, line-to-line and line-to-ground fault scenarios. The software can trip and isolate a feeder, but this is model-level logic, not protective relay coordination.</p></article><article class="gridlab-feature"><h3>Automatic mode</h3><p>Automatic mode runs the trip and isolation logic and records the resulting feeder states and network conditions.</p></article><article class="gridlab-feature"><h3>Operator interface</h3><p>I built a browser dashboard with FastAPI for switching feeders, adjusting loads and viewing measurements and event logs.</p></article><article class="gridlab-feature"><h3>Feeder switching</h3><p>After a feeder opens or closes, the simulator recalculates the operating point.</p></article><article class="gridlab-feature"><h3>Input validation</h3><p>Pydantic, Pandera and pytest help catch invalid inputs and inconsistent network states.</p></article></div>
 </div></section>

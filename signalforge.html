@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="portfolio-additions.css">
   <link rel="stylesheet" href="signalforge.css">
+<link rel="stylesheet" href="engineering-case.css">
 </head>
 <body class="stm-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -51,7 +52,22 @@
     <article><strong>Rev B</strong><span>Enclosure CAD</span></article>
   </div>
 
-  <section class="stm-section" id="architecture">
+  <section class="case-brief" id="engineering-brief" aria-labelledby="engineering-brief-heading">
+  <div class="container">
+    <div class="case-brief-header">
+      <div class="eyebrow">Problem and design approach</div>
+      <h2 id="engineering-brief-heading">The design problem behind SignalForge</h2>
+      <p class="case-brief-intro">I wanted to build more than an FPGA demonstration. The goal was a complete acquisition path, from an analog connector through sampling and processing to data that software could read and check.</p>
+    </div>
+    <div class="case-brief-grid">
+      <article><h3>What the system needed to do</h3><p>Accept two analog inputs, acquire both channels through the ADS7253, process and frame data in the ECP5, and move it to a computer through the FT232H and Python host tools. The board also needed an accessible way to program and debug the FPGA.</p></article>
+      <article><h3>Constraints I worked within</h3><p>The six-layer PCB is 140 by 100 mm and uses a BGA-256 FPGA. Acquisition runs at 50 MHz and USB transport at 60 MHz, so data crosses clock domains. The enclosure must line up with the 124 by 84 mm mounting pattern and the actual external connectors.</p></article>
+      <article><h3>How I approached it</h3><p>I separated the analog, power, FPGA and interface circuits into schematic sheets, then routed the PCB in KiCad. The Verilog design uses acquisition and DSP blocks with a clock-crossing FIFO. I built host-side decoding and tests before attempting any physical hardware bring-up.</p></article>
+    </div>
+    <p class="case-brief-decision"><strong>Engineering judgment:</strong> Two issues changed the design work. The ADC's external-reference setting did not match the saved wiring, so I changed the controller to internal-reference mode and added its startup delay. The final FPGA routing escape also needed a local change to FTDI_D4, DEBUG_0 and C51. Both changes were checked at the design or simulation level; neither proves physical operation.</p>
+  </div>
+</section>
+<section class="stm-section" id="architecture">
     <div class="container">
       <div class="eyebrow">Hardware design</div>
       <h2>From the BNC inputs to the host computer</h2>

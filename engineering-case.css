@@ -1,0 +1,14 @@
+/* Engineering case-study brief. Shared across project detail pages. */
+.case-brief{padding:55px 0 61px;background:#f5f8fc;border-top:1px solid #e2eaf2;border-bottom:1px solid #e2eaf2}
+.case-brief .case-brief-header{max-width:830px;margin:0 0 27px}
+.case-brief .case-brief-header .eyebrow{margin-bottom:8px}
+.case-brief h2{font-size:clamp(26px,3.2vw,38px);line-height:1.18;letter-spacing:-.03em;color:#182b3e;margin:0 0 13px}
+.case-brief .case-brief-intro{color:#4b6074;line-height:1.7;font-size:15px;margin:0}
+.case-brief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case-brief-grid article{padding:24px 22px;background:white;border:1px solid #dce5ee;border-radius:15px}
+.case-brief-grid h3{color:#19334a;font-size:18px;line-height:1.32;margin:0 0 12px}
+.case-brief-grid p{font-size:14px;line-height:1.7;color:#46596d;margin:0}
+.case-brief-decision{border-left:3px solid #3d7092;background:#e9f1f7;margin:19px 0 0;padding:16px 20px;border-radius:0 10px 10px 0;color:#29455d;font-size:14px;line-height:1.7}
+.case-brief-decision strong{color:#173e59}
+@media(max-width:850px){.case-brief-grid{grid-template-columns:1fr 1fr}.case-brief-grid article:last-child{grid-column:1/-1}}
+@media(max-width:600px){.case-brief{padding:40px 0}.case-brief-grid{grid-template-columns:1fr}.case-brief-grid article:last-child{grid-column:auto}.case-brief-grid article{padding:20px}}

@@ -7,6 +7,7 @@
 <title>STM32 Industrial Controller - Engineering Portfolio</title>
 <link rel="stylesheet" href="styles.css"/>
 <link rel="stylesheet" href="portfolio-additions.css"/>
+<link rel="stylesheet" href="engineering-case.css">
 </head>
 <body class="stm-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -38,6 +39,21 @@
   <article><strong>2 analog</strong><span>Nominal 0–10 V channels</span></article>
   <article><strong>2 outputs</strong><span>Intended switched actuators</span></article>
 </div>
+<section class="case-brief" id="engineering-brief" aria-labelledby="engineering-brief-heading">
+  <div class="container">
+    <div class="case-brief-header">
+      <div class="eyebrow">Problem and design approach</div>
+      <h2 id="engineering-brief-heading">What I wanted the controller board to handle</h2>
+      <p class="case-brief-intro">I used this PCB project to bring several common industrial-controller functions together: a protected power input, analog sensor measurements, wired communications and switched DC outputs.</p>
+    </div>
+    <div class="case-brief-grid">
+      <article><h3>The problem</h3><p>Instead of building separate circuits for each function, I wanted one STM32-based board that could read two sensor channels, communicate over RS-485 and control two external loads while keeping its low-voltage electronics supplied and protected.</p></article>
+      <article><h3>Design targets</h3><p>The logic input is intended for 9 to 30 V DC, with a separate 9 to 18 V actuator supply. Each analog channel targets a 0 to 10 V sensor input. The two switched outputs were designed toward a nominal 12 V, 1.5 A load target that has not been verified.</p></article>
+      <article><h3>Circuit choices</h3><p>I used a buck regulator for 5 V, an LDO for 3.3 V, scaling and protection ahead of the ADC inputs, and a protected half-duplex RS-485 transceiver. The actuator channels use fused low-side MOSFET switches with flyback protection.</p></article>
+    </div>
+    <p class="case-brief-decision"><strong>Engineering judgment:</strong> The review identified an unresolved gate-drive question: the MOSFETs are driven from approximately 3.3 V logic, but the available on-resistance qualification does not establish the intended 1.5 A performance at that drive voltage. I left the rating unverified rather than treating a clean KiCad DRC report as proof of the output capability.</p>
+  </div>
+</section>
 <section class="stm-section" id="architecture">
   <div class="container">
     <div class="stm-section-header"><div class="eyebrow">Architecture</div><h2>Bringing the main circuits onto one board</h2>

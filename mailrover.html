@@ -7,6 +7,7 @@
 <meta content="MailRover, a five-person engineering capstone project at Simon Fraser University. Project development, individual contributions, testing and final demonstration." name="description"/>
 <title>MailRover - Simon Amanuel</title>
 <link href="styles.css" rel="stylesheet"/>
+<link rel="stylesheet" href="engineering-case.css">
 </head>
 <body class="mail-page">
 <a class="skip-link" href="#main-content">
@@ -67,6 +68,21 @@
 </div>
 </header>
 <!-- Project overview -->
+<section class="case-brief" id="engineering-brief" aria-labelledby="engineering-brief-heading">
+  <div class="container">
+    <div class="case-brief-header">
+      <div class="eyebrow">Problem and design approach</div>
+      <h2 id="engineering-brief-heading">Designing a delivery workflow that also protects parcel access</h2>
+      <p class="case-brief-intro">Our capstone team explored whether a robot could help move parcels around a residence building without losing the control normally provided by the front desk. Moving the robot was only part of the problem; the recipient also needed a secure way to collect the right parcel.</p>
+    </div>
+    <div class="case-brief-grid">
+      <article><h3>What the system had to accomplish</h3><p>Residence staff needed to register a parcel and choose an indoor destination. The robot then had to navigate to a waypoint and report arrival. The locker had to stay secured until the recipient completed the PIN step.</p></article>
+      <article><h3>The integration constraints</h3><p>Five teammates developed the navigation, mechanics, sensing and electronics in parallel. My web and access-control code needed to exchange delivery commands and arrival status with the Raspberry Pi navigation system and the embedded lock hardware.</p></article>
+      <article><h3>My approach</h3><p>I built the Flask screens for staff and recipients, connected task and arrival messages, and linked successful PIN validation to lock actuation. I also helped wire and debug the controller, power and actuator interfaces during team integration.</p></article>
+    </div>
+    <p class="case-brief-decision"><strong>Engineering judgment:</strong> The important boundary was between arriving at a destination and authorizing collection. The interface and lock controller had to treat those as separate steps. We tested navigation, software and the locker independently before demonstrating the complete workflow. That demonstration supports the prototype, not a claim of production-ready delivery service.</p>
+  </div>
+</section>
 <section class="mail-overview">
 <div class="container mail-overview-grid">
 <div>
