@@ -30,3 +30,11 @@ For any new project or result, update its project page, homepage listing, guide 
 - Audited all local HTML references and anchors, then repaired 15 legacy links to the homepage project section across seven existing case-study pages.
 - Added dependency-free Node tests for the lab and local site links and configured a GitHub Actions regression workflow. Browser rendering and end-to-end CI status still require verification after integration.
 - All generated waveforms are browser simulations; no new RTL or physical SignalForge verification was performed.
+
+## December 13, 2026: Portfolio guide removal
+
+- Removed the visible floating “Ask about my work” interface from the homepage and disabled automatic insertion on project pages.
+- Removed the guide's prewritten question-answer table, interaction handlers and dedicated styles, preserving independent navigation, filters, project viewers and the SignalForge interactive lab.
+- Added a regression check that the portfolio does not reintroduce guide-specific UI or code.
+- Historical verification notes above describe the state at the time they were written and do not imply that the guide remains enabled.
+- The uploaded reference video was inspected directly. Its defining elements are an ivory/green editorial layout, serif headline typography, strict grid, project-detail overlays and scroll-driven stacking. The chat-style sidebar shown in the reference is intentionally excluded.
