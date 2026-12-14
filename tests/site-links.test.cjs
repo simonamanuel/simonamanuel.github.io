@@ -42,3 +42,24 @@ test('no floating Ask about my work or portfolio guide is shipped',()=>{
   assert.doesNotMatch(js,/setupAssistant|buildAssistantMarkup|assistant-widget|Ask about my work/i);
   assert.doesNotMatch(css,/assistant-widget|assistant-panel|assistant-launch/i);
 });
+
+test('ivory editorial homepage preserves accessible project browsing',()=>{
+  const index=readFileSync(join(base,'index.html'),'utf8');
+  const stack=readFileSync(join(base,'editorial-stack.css'),'utf8');
+  assert.match(index,/href="editorial-stack\.css"/);
+  assert.equal((index.match(/<article class="project-card/g)||[]).length,8,'Preserve eight real project entries');
+  assert.match(index,/data-filter="power"/);
+  assert.match(index,/class="button button-dark" href="mailto:/);
+  assert.match(stack,/background:\s*#f8f7f1/,'Cream canvas should be the light-mode default');
+  assert.match(stack,/\.contact-section\s*{[\s\S]*?background:\s*#f8f7f1/,'Contact stays ivory in light mode');
+  assert.match(stack,/\.site-footer\s*{[\s\S]*?background:\s*#f4f3ec/,'Footer stays ivory in light mode');
+  assert.match(stack,/position:\s*sticky/,'Desktop project stacking is enabled');
+  assert.match(stack,/prefers-reduced-motion:\s*reduce/,'Respect reduced-motion users');
+  assert.match(stack,/\.project-disclosure\[open\]/,'Expanded evidence remains readable');
+});
+test('first visit uses light theme, and stored dark preference is respected',()=>{
+  for(const page of pages){
+    const html=readFileSync(join(base,page),'utf8');
+    assert.match(html,/localStorage\.getItem\('portfolio-theme'\)==='dark'\?'dark':'light'/,page);
+  }
+});
