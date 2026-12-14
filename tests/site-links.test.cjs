@@ -76,8 +76,8 @@ test('public copy uses natural punctuation without decorative arrows or badges',
   for(const page of pages){
     const html=readFileSync(join(base,page),'utf8');
     assert.doesNotMatch(html,decorative,'Unexpected decorative punctuation in '+page);
-    assert.match(html,/href="editorial\\.css\\?v=clean-20261214"/,'Current stylesheet not referenced in '+page);
-    assert.match(html,/src="portfolio\\.js\\?v=clean-20261214"/,'Current script not referenced in '+page);
+    assert.ok(html.includes('href="editorial.css?v=clean-20261214"'),'Current stylesheet not referenced in '+page);
+    assert.ok(html.includes('src="portfolio.js?v=clean-20261214"'),'Current script not referenced in '+page);
   }
   const js=readFileSync(join(base,'portfolio.js'),'utf8');
   assert.doesNotMatch(js,/[↗↖↘↙↑↓✳☀◐]/);
