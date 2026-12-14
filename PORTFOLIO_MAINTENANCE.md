@@ -55,3 +55,11 @@ The uploaded video was directly inspected across the hero, project listing, tech
 - Contact, capabilities, documents and footer stay on the same cream canvas, including when switching to the optional graphite dark theme (rather than an evergreen dark theme).
 - Mobile project entries adapt from narrow thumbnail rows to stacked image/text as space allows. Filtering and expandable evidence still work because the original markup and JS were preserved.
 - Preserve the case study content and all engineering verification status statements. Do not add generic imagery or claim source-fidelity animations not shown in the supplied recording.
+
+## Public copy and decorative typography (December 14, 2026)
+
+- Use conventional punctuation in headings, case studies, link labels, metadata and descriptions. Avoid em dashes and repeated diagonal arrow decorations.
+- Keep meaningful technical symbols in real diagrams, unit ranges, equations and engineering measurements. Examples include signal-flow arrows, multiplication signs and the 4–20 mA instrumentation range.
+- The navigation theme control now shows a text action, Dark or Light, rather than an ornamental moon/sun character. Buttons and links remain accessible and keyboard operable.
+- Project links no longer append decorative glyphs. The engineering evidence index now has a three-column document layout without empty arrow placeholders.
+- To maintain site fidelity, avoid generic endorsement badges, gratuitous checkmarks, sparkle characters or decorative Unicode arrows in future published copy.

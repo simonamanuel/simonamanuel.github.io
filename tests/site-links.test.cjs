@@ -47,7 +47,7 @@ test('portfolio matches video: cream canvas, neutral typography and compact evid
   const index=readFileSync(join(base,'index.html'),'utf8');
   const palette=readFileSync(join(base,'editorial.css'),'utf8');
   const style=readFileSync(join(base,'editorial-stack.css'),'utf8');
-  assert.ok(index.includes('href="editorial-stack.css?v=neutral-20261213"'),'Fresh reference stylesheet is loaded');
+  assert.ok(index.includes('href="editorial-stack.css?v=clean-20261214"'),'Fresh reference stylesheet is loaded');
   assert.equal(index.split('<article class="project-card').length - 1,8,'Preserve eight real projects');
   assert.ok(index.includes('data-filter="power"'),'Project filters still available');
   assert.ok(index.includes('class="button button-dark" href="mailto:'),'Contact remains working');
@@ -69,4 +69,20 @@ test('first visit uses light theme, and stored dark preference is respected',()=
     const html=readFileSync(join(base,page),'utf8');
     assert.match(html,/localStorage\.getItem\('portfolio-theme-reference'\)==='dark'\?'dark':'light'/,page);
   }
+});
+
+test('public copy uses natural punctuation without decorative arrows or badges',()=>{
+  const decorative=/[—↗↖↘↙↑↓←✳✓·]/;
+  for(const page of pages){
+    const html=readFileSync(join(base,page),'utf8');
+    assert.doesNotMatch(html,decorative,'Unexpected decorative punctuation in '+page);
+    assert.ok(html.includes('href="editorial.css?v=clean-20261214"'),'Current stylesheet not referenced in '+page);
+    assert.ok(html.includes('src="portfolio.js?v=clean-20261214"'),'Current script not referenced in '+page);
+  }
+  const js=readFileSync(join(base,'portfolio.js'),'utf8');
+  assert.doesNotMatch(js,/[↗↖↘↙↑↓✳☀◐]/);
+  assert.ok(js.includes("b.textContent = root.dataset.theme"),'The theme control should use a readable label');
+  const index=readFileSync(join(base,'index.html'),'utf8');
+  assert.ok(index.includes('>Dark</button>'),'The initial theme switch is a text label');
+  assert.ok(index.includes('id="projects-grid"'),'Projects remain accessible');
 });
