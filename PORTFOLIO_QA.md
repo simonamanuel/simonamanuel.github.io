@@ -38,3 +38,12 @@ For any new project or result, update its project page, homepage listing, guide 
 - Added a regression check that the portfolio does not reintroduce guide-specific UI or code.
 - Historical verification notes above describe the state at the time they were written and do not imply that the guide remains enabled.
 - The uploaded reference video was inspected directly. Its defining elements are an ivory/green editorial layout, serif headline typography, strict grid, project-detail overlays and scroll-driven stacking. The chat-style sidebar shown in the reference is intentionally excluded.
+
+## December 13, 2026: Ivory-first editorial page and project stacking
+
+- Rechecked the uploaded video: the website canvas is predominantly warm cream/off-white with green typography and controls, not a full-page green fill.
+- Added `editorial-stack.css` after the existing shared stylesheet, preserving light/dark mode and all original project evidence.
+- Updated the light-theme homepage contact and footer surfaces to ivory; kept dark-green accents on important controls.
+- Added a progressive CSS sticky layout for eight project cards on tall desktop screens, with reduced-motion and narrow-viewport fallbacks. The expanded case-study state disables stacking.
+- Set the first-visit theme to ivory/light while retaining explicit localStorage dark-mode preference across all ten HTML pages.
+- Added automated source checks for the cream surfaces, all eight projects, the link/filters, reduced-motion handling and first-visit theme. Actual browser-based visual and interaction checks still need confirmation by CI or a rendered-browser pass.

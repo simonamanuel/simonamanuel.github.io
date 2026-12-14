@@ -1,0 +1,146 @@
+/* Portfolio's cream-first editorial layout, guided by the supplied video.
+   Forest green is a selective accent, not the page background.
+   These overrides are scoped to the homepage; the original case studies,
+   project media and both manually selectable colour themes remain intact. */
+
+/* The video uses an almost uninterrupted warm-ivory canvas, with subtle
+   variations between sections rather than full-width dark colour fields. */
+:root:not([data-theme="dark"]) body.editorial-home {
+  background: #f8f7f1;
+}
+:root:not([data-theme="dark"]) body.editorial-home .work-section {
+  background: #f4f3ec;
+  border-block: 1px solid var(--line);
+}
+:root:not([data-theme="dark"]) body.editorial-home .contact-section {
+  background: #f8f7f1;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+}
+:root:not([data-theme="dark"]) body.editorial-home .contact-section .kicker,
+:root:not([data-theme="dark"]) body.editorial-home .contact-details > span {
+  color: var(--forest-2);
+}
+:root:not([data-theme="dark"]) body.editorial-home .contact-section .display-title {
+  color: var(--ink);
+}
+:root:not([data-theme="dark"]) body.editorial-home .contact-section .display-title em {
+  color: #738c78;
+}
+:root:not([data-theme="dark"]) body.editorial-home .contact-section p {
+  color: var(--text);
+}
+:root:not([data-theme="dark"]) body.editorial-home .contact-details {
+  border-color: var(--line);
+}
+:root:not([data-theme="dark"]) body.editorial-home .site-footer {
+  background: #f4f3ec;
+  color: var(--ink);
+}
+:root:not([data-theme="dark"]) body.editorial-home .site-footer .footer-inner {
+  border-color: var(--line);
+}
+:root:not([data-theme="dark"]) body.editorial-home .site-footer .footer-inner span {
+  color: var(--muted);
+}
+/* Project cards use light editorial surfaces; only real engineering images
+   can introduce large dark/green/blue regions. */
+body.editorial-home .project-card {
+  border-radius: 7px;
+  background: var(--surface);
+}
+body.editorial-home .project-card:focus-within {
+  outline: 1px solid var(--forest-2);
+  outline-offset: 2px;
+}
+body.editorial-home .project-card .project-count {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+}
+body.editorial-home .project-card .project-content h3 {
+  font-size: clamp(31px, 3vw, 45px);
+}
+body.editorial-home .project-card .project-content > p {
+  font-size: 14px;
+  max-width: 55ch;
+}
+body.editorial-home .project-card .project-visual {
+  background: var(--paper-2);
+}
+body.editorial-home .project-card .project-visual-dark {
+  background: #24362f;
+}
+body.editorial-home .project-disclosure summary:focus-visible {
+  outline: 2px solid var(--forest-2);
+  outline-offset: 4px;
+}
+
+/* Desktop: source-grounded project cards arrive as an editorial vertical
+   sequence. Sticky stacking is an enhancement only on tall, wide screens. */
+@media (min-width: 1024px) {
+  body.editorial-home .project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  body.editorial-home .project-grid .project-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    grid-template-rows: auto;
+    align-items: stretch;
+    min-height: 480px;
+    overflow: hidden;
+    box-shadow: 0 13px 36px rgba(23,43,33,.055);
+  }
+  body.editorial-home .project-card .project-visual {
+    height: auto;
+    min-height: 480px;
+  }
+  body.editorial-home .project-card .project-content {
+    justify-content: center;
+    padding: 34px clamp(30px,4.1vw,58px);
+  }
+  body.editorial-home .project-card:nth-child(even) .project-visual {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  body.editorial-home .project-card:nth-child(even) .project-content {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  body.editorial-home .project-card:hover {
+    transform: none;
+    box-shadow: 0 18px 48px rgba(23,43,33,.09);
+  }
+}
+@media (min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+  body.editorial-home .project-grid {
+    padding-bottom: 36px;
+  }
+  body.editorial-home .project-grid .project-card {
+    position: sticky;
+    top: calc(116px + var(--stack-position,0) * 9px);
+    z-index: var(--stack-layer,1);
+  }
+  body.editorial-home .project-card:nth-child(1) {--stack-position:0;--stack-layer:1}
+  body.editorial-home .project-card:nth-child(2) {--stack-position:1;--stack-layer:2}
+  body.editorial-home .project-card:nth-child(3) {--stack-position:2;--stack-layer:3}
+  body.editorial-home .project-card:nth-child(4) {--stack-position:3;--stack-layer:4}
+  body.editorial-home .project-card:nth-child(5) {--stack-position:4;--stack-layer:5}
+  body.editorial-home .project-card:nth-child(6) {--stack-position:5;--stack-layer:6}
+  body.editorial-home .project-card:nth-child(7) {--stack-position:6;--stack-layer:7}
+  body.editorial-home .project-card:nth-child(8) {--stack-position:7;--stack-layer:8}
+  /* Keep expanded design notes readable: don't pin cards while a visitor
+     has an open case-study disclosure. Filtering still hides nonmatches. */
+  body.editorial-home .project-grid:has(.project-card:not([hidden]) .project-disclosure[open]) .project-card {
+    position: relative;
+    top: auto;
+  }
+}
+/* Small screens and reduced-motion environments retain normal scrolling,
+   with the existing one- or two-column responsive layout. */
+@media (max-width: 1023px), (max-height: 739px), (prefers-reduced-motion: reduce) {
+  body.editorial-home .project-grid .project-card {
+    position: static;
+  }
+}
