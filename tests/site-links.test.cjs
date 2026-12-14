@@ -47,7 +47,7 @@ test('portfolio matches video: cream canvas, neutral typography and compact evid
   const index=readFileSync(join(base,'index.html'),'utf8');
   const palette=readFileSync(join(base,'editorial.css'),'utf8');
   const style=readFileSync(join(base,'editorial-stack.css'),'utf8');
-  assert.match(index,/href="editorial-stack\.css"/);
+  assert.match(index,/href="editorial-stack\\.css\\?v=neutral-20261213"/);
   assert.equal((index.match(/<article class="project-card/g)||[]).length,8,'Preserve eight source-backed projects');
   assert.match(index,/data-filter="power"/,'Project filters still available');
   assert.match(index,/class="button button-dark" href="mailto:/,'Contact remains working');
@@ -67,6 +67,6 @@ test('portfolio matches video: cream canvas, neutral typography and compact evid
 test('first visit uses light theme, and stored dark preference is respected',()=>{
   for(const page of pages){
     const html=readFileSync(join(base,page),'utf8');
-    assert.match(html,/localStorage\.getItem\('portfolio-theme'\)==='dark'\?'dark':'light'/,page);
+    assert.match(html,/localStorage\.getItem\('portfolio-theme-reference'\)==='dark'\?'dark':'light'/,page);
   }
 });
