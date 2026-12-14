@@ -43,19 +43,26 @@ test('no floating Ask about my work or portfolio guide is shipped',()=>{
   assert.doesNotMatch(css,/assistant-widget|assistant-panel|assistant-launch/i);
 });
 
-test('ivory editorial homepage preserves accessible project browsing',()=>{
+test('portfolio matches video: cream canvas, neutral typography and compact evidence rows',()=>{
   const index=readFileSync(join(base,'index.html'),'utf8');
-  const stack=readFileSync(join(base,'editorial-stack.css'),'utf8');
-  assert.match(index,/href="editorial-stack\.css"/);
-  assert.equal((index.match(/<article class="project-card/g)||[]).length,8,'Preserve eight real project entries');
-  assert.match(index,/data-filter="power"/);
-  assert.match(index,/class="button button-dark" href="mailto:/);
-  assert.match(stack,/background:\s*#f8f7f1/,'Cream canvas should be the light-mode default');
-  assert.match(stack,/\.contact-section\s*{[\s\S]*?background:\s*#f8f7f1/,'Contact stays ivory in light mode');
-  assert.match(stack,/\.site-footer\s*{[\s\S]*?background:\s*#f4f3ec/,'Footer stays ivory in light mode');
-  assert.match(stack,/position:\s*sticky/,'Desktop project stacking is enabled');
-  assert.match(stack,/prefers-reduced-motion:\s*reduce/,'Respect reduced-motion users');
-  assert.match(stack,/\.project-disclosure\[open\]/,'Expanded evidence remains readable');
+  const palette=readFileSync(join(base,'editorial.css'),'utf8');
+  const style=readFileSync(join(base,'editorial-stack.css'),'utf8');
+  assert.match(index,/href="editorial-stack\\.css"/);
+  assert.equal((index.match(/<article class="project-card/g)||[]).length,8,'Preserve eight source-backed projects');
+  assert.match(index,/data-filter="power"/,'Project filters still available');
+  assert.match(index,/class="button button-dark" href="mailto:/,'Contact remains working');
+  assert.match(palette,/--paper:#f7f4eb/,'Warm cream, not green, is the site canvas');
+  assert.match(palette,/--ink:#292b28/,'Primary ink should be neutral charcoal');
+  assert.match(palette,/--text:#53564f/,'Supporting text should be neutral grey');
+  assert.match(style,/body\\.editorial-home \\.work-section[\\s\\S]*?background:var\\(--paper\\)!important/);
+  assert.match(style,/body\\.editorial-home \\.project-grid\\{[\\s\\S]*?flex-direction:column/);
+  assert.match(style,/grid-template-columns:180px minmax\\(0,1fr\\)/,'Project entries are slim rows');
+  assert.match(style,/body\\.editorial-home \\.lab-layout\\{[\\s\\S]*?background:var\\(--surface\\)/,'3D viewer uses neutral frame');
+  assert.match(style,/body\\.editorial-home \\.contact-section/);
+  assert.match(style,/body\\.editorial-home \\.site-footer/);
+  assert.match(style,/position:static/,'No oversized sticky project layers');
+  assert.match(style,/prefers-reduced-motion:reduce/,'Motion preferences respected');
+  assert.match(style,/max-width:620px/,'Mobile presentation retained');
 });
 test('first visit uses light theme, and stored dark preference is respected',()=>{
   for(const page of pages){
