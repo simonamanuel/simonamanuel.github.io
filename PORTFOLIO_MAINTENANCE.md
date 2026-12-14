@@ -44,3 +44,14 @@ Open with any static HTTP server and test multiple screen sizes. `index.html` li
 - Existing eight verified project cards are displayed as full-width alternating image/text panels on desktop, with a CSS-only sticky stack on sufficiently tall desktop screens. On narrow viewports or when reduced motion is requested, the existing non-sticky responsive grid remains available. Opening a project disclosure disables stacking so its content remains readable.
 - New visitors start in the light/ivory theme, independently of OS appearance settings. The theme toggle still stores an explicit dark or light preference in localStorage. A previously saved dark setting continues to be respected until the visitor switches themes.
 - The original project images, source links, engineering maturity statements, interactive SignalForge lab and CAD viewers have not been replaced.
+
+## Source-matched neutral editorial revision — December 2026
+
+The uploaded video was directly inspected across the hero, project listing, technical competencies, and experience sections. Its actual design is **nearly monochrome cream/off-white**, with dark charcoal body/heading text and only occasional muted green emphasis. Previous large evergreen surfaces and sticky, oversized project cards overstated the green treatment and did not match the visible project list.
+
+- `editorial.css` now uses warm ivory, charcoal and warm-neutral text/border tokens across the site; muted forest green is reserved for selected controls and occasional italic emphasis.
+- `editorial-stack.css` has been replaced with source-faithful homepage styling: centre-aligned typographic introduction, smaller neutral-framed real PCB image, compact horizontal project index with small genuine project thumbnails, slim separators and no sticky card overlap.
+- The SignalForge 3D viewer's broad green frame, green loading overlay and green control panel have neutral backgrounds and dark readable text. Its real geometry, fallback image and model switching remain unchanged.
+- Contact, capabilities, documents and footer stay on the same cream canvas, including when switching to the optional graphite dark theme (rather than an evergreen dark theme).
+- Mobile project entries adapt from narrow thumbnail rows to stacked image/text as space allows. Filtering and expandable evidence still work because the original markup and JS were preserved.
+- Preserve the case study content and all engineering verification status statements. Do not add generic imagery or claim source-fidelity animations not shown in the supplied recording.
