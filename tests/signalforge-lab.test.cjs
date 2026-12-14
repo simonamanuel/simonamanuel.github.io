@@ -30,7 +30,7 @@ function boot() {
   elements['sf-demo-threshold'].value='2048';
   elements['sf-demo-edge'].value='rising';
   const root={querySelector:s=>elements[s.slice(1)]};
-  const document={getElementById:id=>id==='sf-interactive-lab'?root:null,createElementNS:(_,name)=>new FakeElement(name)};
+  const document={getElementById:id=>id==='interactive-lab'?root:null,createElementNS:(_,name)=>new FakeElement(name)};
   const source=readFileSync(join(__dirname,'..','signalforge-lab.js'),'utf8');
   runInNewContext(source,{document});
   return elements;
@@ -71,4 +71,14 @@ test('trigger controls update crossing annotation safely',()=>{
 test('missing section exits without affecting the rest of the site',()=>{
   const source=readFileSync(join(__dirname,'..','signalforge-lab.js'),'utf8');
   assert.doesNotThrow(()=>runInNewContext(source,{document:{getElementById:()=>null}}));
+});
+
+test('interactive lab script root matches the actual published HTML section',()=>{
+  const html=readFileSync(join(__dirname,'..','signalforge.html'),'utf8');
+  const script=readFileSync(join(__dirname,'..','signalforge-lab.js'),'utf8');
+  const selector=script.match(/document\.getElementById\('([^']+)'\)/);
+  assert.ok(selector,'Live script must target an actual root element');
+  assert.ok(html.includes('id="'+selector[1]+'"'),'Root ID in JS must match HTML: '+selector[1]);
+  assert.match(html,/src="signalforge-lab\.js\?v=waveform-fix-20261214"/);
+  for(const name of selectors)assert.ok(html.includes('id="'+name+'"'),'Missing control or SVG node: '+name);
 });

@@ -3,7 +3,7 @@
    and rtl/fir_filter.v. This does not execute FPGA RTL or read hardware. */
 (() => {
   'use strict';
-  const root = document.getElementById('sf-interactive-lab');
+  const root = document.getElementById('interactive-lab');
   if (!root) return;
   const one = (selector) => root.querySelector(selector);
   const ns = 'http://www.w3.org/2000/svg';
