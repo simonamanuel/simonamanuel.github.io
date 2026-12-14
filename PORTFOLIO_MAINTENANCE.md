@@ -36,3 +36,11 @@ Open with any static HTTP server and test multiple screen sizes. `index.html` li
 - The bypass, four-tap and eight-tap filters implement the integer rolling-sum and signed right-shift behaviour documented in `rtl/fir_filter.v`, including zero-initialised history. The trigger crossing display is illustrative, not cycle-accurate HDL simulation.
 - Do not label these browser waveforms as FPGA measurements, production accuracy, hardware timing evidence or an actual test run. The current SignalForge manufacturing release remains blocked per `closure/RELEASE_DECISION.md` in the design repository.
 - To run dependency-free checks locally, install Node 22 or newer and run `node --test tests/*.test.cjs` at the portfolio root. GitHub Actions runs the same checks for pushes and pull requests targeting `main`.
+
+## Ivory-first editorial layout (December 2026)
+
+- The supplied reference video uses a predominantly warm-ivory canvas with fine dividers, large serif typography and restrained forest-green accents. Do not treat forest green as a full-page background.
+- `editorial-stack.css` is loaded after `editorial.css` on the homepage. It keeps the project section cream-coloured and makes the light-mode contact and footer sections ivory instead of dark green. The email button remains forest green for contrast.
+- Existing eight verified project cards are displayed as full-width alternating image/text panels on desktop, with a CSS-only sticky stack on sufficiently tall desktop screens. On narrow viewports or when reduced motion is requested, the existing non-sticky responsive grid remains available. Opening a project disclosure disables stacking so its content remains readable.
+- New visitors start in the light/ivory theme, independently of OS appearance settings. The theme toggle still stores an explicit dark or light preference in localStorage. A previously saved dark setting continues to be respected until the visitor switches themes.
+- The original project images, source links, engineering maturity statements, interactive SignalForge lab and CAD viewers have not been replaced.
