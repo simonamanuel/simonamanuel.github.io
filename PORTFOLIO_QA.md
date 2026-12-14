@@ -56,3 +56,12 @@ For any new project or result, update its project page, homepage listing, guide 
 - Retained authentic project media, all eight project entries, project filters, expandable technical notes, links and SignalForge interactive lab.
 - The video does not demonstrate a mandatory full-page green aesthetic or the oversized sticky project cards previously implemented. The redesigned layout follows the visible source evidence instead.
 - Automated tests check the cream/charcoal tokens, project list structure, neutral model viewer and responsive behaviour. Full browser-based visual comparison remains a separate validation step.
+
+## December 14, 2026: Public typography cleanup
+
+- Removed decorative diagonal arrows and directional glyphs from link labels and navigation, replaced em dashes in displayed titles/captions, and simplified the header wordmark.
+- Replaced the theme toggle's Unicode sun/moon symbols with labelled Dark/Light text while retaining the existing state persistence and accessibility labelling.
+- Replaced decorative MailRover checkmarks with numbered evidence entries and removed a redundant checkmark from the analogue video case-study note.
+- Preserved arrows denoting the actual order of engineering signal paths and flow diagrams, legitimate measurement ranges, arithmetic operators and existing technical evidence.
+- Bumped shared stylesheet/script URLs so returning visitors receive the updated public typography rather than stale cached content.
+- Added static tests against the removed decorative glyphs and checked that the same ten project/home pages and underlying engineering artifacts are preserved.
