@@ -1,4 +1,4 @@
-/* Shared navigation, evidence viewing and grounded portfolio guide.
+/* Shared navigation, evidence viewing and project interactions.
    No visitor input is sent to a network service. */
 (() => {
   'use strict';
@@ -130,56 +130,6 @@
     doc.addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(index-1);else if(e.key==='ArrowRight')show(index+1);else if(e.key==='Tab'){const all=$$('button',box);const at=all.indexOf(doc.activeElement);if(e.shiftKey&&at===0){e.preventDefault();all.at(-1).focus();}else if(!e.shiftKey&&at===all.length-1){e.preventDefault();all[0].focus();}}});
   }
 
-  const facts=[
-    {terms:['signalforge interactive lab','signal processing demo','waveform demo','moving average','ma4','ma8','interactive acquisition'],answer:'The SignalForge case study includes a browser-only acquisition demonstration adapted from the verified project source: the Python host sample generator and signed Verilog moving-average filter. You can choose a channel, input frequency, filter and illustrative trigger threshold. It is a software visualization, not live FPGA hardware, a cycle-accurate RTL run or physical measurements.',label:'Open the SignalForge interactive lab',href:'signalforge.html#interactive-lab'},
-    {terms:['signalforge','fpga','verilog','adc','fft','ftdi','usb','clock domain','digital signal','dsp'],answer:'SignalForge combines two BNC inputs, analogue conditioning, an ADS7253 ADC, ECP5 FPGA, FT232H USB and Python host tools. The Verilog design includes capture, triggering, filtering, FFT and clock-domain FIFO transfer. RTL and host tests passed in simulation; the board is not fabricated.',label:'SignalForge engineering case study',href:'signalforge.html'},
-    {terms:['enclosure','housing','autocad','cad','mechanical','3d model','step','stl'],answer:'The SignalForge Rev B enclosure uses a 156 × 128 × 42.5 mm case with removable lid and mounting posts for the 140 × 100 mm PCB. Actual CAD models were used to reposition BNC openings. The USB connector body was missing from the fit model, so that opening still needs validation.',label:'SignalForge enclosure CAD',href:'signalforge.html#enclosure'},
-    {terms:['fabricated','manufacture','physical test','tested signalforge','production','is signalforge','verified','verification'],answer:'SignalForge has passed documented simulation, FPGA internal timing, Python tests and saved KiCad checks. It has not been fabricated or physically tested. External ADC/FTDI timing, power-delivery and manufacturer reviews remain open.',label:'SignalForge verification and limitations',href:'signalforge.html#verification'},
-    {terms:['gridlab','power distribution','feeder','transformer','load flow','pandapower','power system','protection'],answer:'GRIDLAB is a Python/pandapower model of a fictional 13.8 kV supply, 500 kVA transformer, 600 V bus and three feeders. It lets visitors explore loading, switching and simplified fault response. The 12 automated tests cover selected simulation behaviour, not real protection coordination.',label:'GRIDLAB case study',href:'gridlab.html'},
-    {terms:['water','plc','scada','ignition','modbus','pump','automation','instrumentation','structured text'],answer:'The Water Treatment project uses OpenPLC Structured Text and Ignition Perspective over Modbus TCP. The simulated system includes 35/80% tank hysteresis, duty/standby pump takeover, filtration interlocks and pressure control around 400 kPa. No physical plant or industrial I/O was commissioned.',label:'Water Treatment PLC/SCADA',href:'waterplant.html'},
-    {terms:['mailrover','robot','ros','parcel','locker','flask','team','capstone'],answer:'MailRover was a five-person SFU capstone robot for indoor parcel delivery. Simon led the Flask interface and PIN-controlled locker access, connected status messaging to ROS 2 navigation and helped with electrical integration. The team demonstrated a physical prototype.',label:'MailRover and final demonstration',href:'mailrover.html'},
-    {terms:['stm32','microcontroller','mosfet','rs485','actuator','sensor'],answer:'The STM32 Industrial Controller is a four-layer KiCad PCB with regulated power, two analogue sensor inputs, RS-485 and two switched outputs. The saved CAD checks passed, but output-drive suitability and physical performance are not verified.',label:'STM32 controller',href:'stm32-industrial-controller.html'},
-    {terms:['rf','wilkinson','microstrip','matching','radio'],answer:'The RF Signal Distribution study compares one- and three-section Wilkinson matching networks using calculations and AWRDE microstrip simulations. It includes S-parameter plots, but no fabricated or measured RF hardware.',label:'RF design study',href:'rf-combiner.html'},
-    {terms:['analogue video','analog video','ntsc','oscilloscope','ltspice','waveform'],answer:'The Analog Video Display project separates NTSC timing and brightness into oscilloscope sweep and intensity signals. LTspice and bench measurements were used, including a measured horizontal timing rate of approximately 15.73 kHz.',label:'Analog Video case study',href:'analog-video.html'},
-    {terms:['network','tcp','incast','ns3','cubic','bbr','queue'],answer:'The two-person data centre study compared CUBIC and BBR with FIFO, RED and FqCoDel for synchronized TCP incast. CUBIC/FqCoDel had the highest reported goodput and fairness, while BBR/FIFO and BBR/RED had the shortest median flow completion time in the tested workload.',label:'Network simulation study',href:'data-center-networks.html'},
-    {terms:['svante','project controls','scheduling','cost reporting','industry experience','co-op','work experience'],answer:'At Svante, Simon supported project schedules, WBS and baseline records, labour and cost tracking, and reporting using tools such as Excel and Power BI. At Epic Safety, he tested embedded alarm hardware and connected applications. These are co-op roles, not claims of independent professional engineering licensure.',label:'Professional experience',href:'index.html#experience'},
-    {terms:['epic','software test','regression','embedded testing','alarm'],answer:'At Epic Safety, Simon worked on embedded alarm panels, communication hardware and connected applications. His work included regression checks, test setup, power and communication fault scenarios, log review and bug reproduction.',label:'Professional experience',href:'index.html#experience'},
-    {terms:['education','sfu','graduated','degree','credentials','eit','egbc','licensed','professional engineer'],answer:'Simon completed a BASc in Engineering Science, Electronics Engineering Option, with co-operative education at Simon Fraser University in 2026. He registered as an Engineer-in-Training with Engineers and Geoscientists BC effective October 27, 2026. EIT is not a P.Eng. licence.',label:'Education and credentials',href:'index.html#credentials'},
-    {terms:['resume','résumé','cv','contact','email','linkedin','hire','role','job'],answer:'The portfolio lists engineering projects and experience relevant to electrical design, controls, instrumentation and electronics. A résumé can be requested directly by email; no public résumé file is currently hosted.',label:'Contact and résumé request',href:'index.html#contact'}
-  ];
-  function buildAssistantMarkup(){return `<button class="assistant-launch" type="button" aria-label="Open portfolio guide" aria-expanded="false" aria-controls="assistant-panel"><span class="assistant-orb" aria-hidden="true">✳</span> Ask about my work</button><section class="assistant-panel" id="assistant-panel" role="dialog" aria-modal="false" aria-label="Portfolio guide" hidden><div class="assistant-head"><div><small>PORTFOLIO GUIDE</small><strong>Questions about my work</strong></div><button type="button" class="assistant-close" aria-label="Close guide">×</button></div><div class="assistant-transcript" role="log" aria-live="polite" aria-relevant="additions"><p class="assistant-message">I can point you to documented projects, skills and experience. My answers come from the portfolio, not a live AI model.</p></div><div class="assistant-suggestions"><button type="button" data-question="What did you do on MailRover?">MailRover</button><button type="button" data-question="Which projects use FPGA?">FPGA projects</button><button type="button" data-question="Is SignalForge physically tested?">Verification</button></div><form class="assistant-form"><label class="visually-hidden" for="assistant-question">Ask a portfolio question</label><input id="assistant-question" maxlength="240" autocomplete="off" placeholder="Ask about a project or skill"><button type="submit" aria-label="Send question">↗</button></form><p class="assistant-disclosure">Offline project guide. No questions are sent to a server. For unanswered questions, please contact me.</p></section>`;}
-  function setupAssistant(){
-    let widget=$('[data-assistant]');
-    if(!widget){widget=doc.createElement('div');widget.className='assistant-widget';widget.dataset.assistant='';widget.innerHTML=buildAssistantMarkup();doc.body.appendChild(widget);}
-    const launch=$('.assistant-launch',widget),panel=$('.assistant-panel',widget),close=$('.assistant-close',widget),form=$('.assistant-form',widget),field=$('input',form),transcript=$('.assistant-transcript',widget);
-    let previousFocus=null;const accesses=[];
-    function toggle(to){const open=typeof to==='boolean'?to:panel.hidden;panel.hidden=!open;launch.setAttribute('aria-expanded',String(open));if(open){previousFocus=doc.activeElement;field.focus();}else if(previousFocus?.focus)previousFocus.focus();}
-    launch.addEventListener('click',()=>toggle());close.addEventListener('click',()=>toggle(false));
-    doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle(false);});
-    function message(body,user=false,link){
-      const p=doc.createElement('p');p.className='assistant-message'+(user?' user':'');p.textContent=body;
-      if(link){const a=doc.createElement('a');a.href=link.href;a.textContent=link.label+' ↗';p.appendChild(a);}
-      transcript.appendChild(p);transcript.scrollTop=transcript.scrollHeight;
-    }
-    function answer(value){const input=String(value||'').slice(0,240).trim();if(!input)return;
-      const now=Date.now();while(accesses.length&&now-accesses[0]>60000)accesses.shift();
-      if(accesses.length>=12){message('Please use the project links for now or try again in a minute.');return;}accesses.push(now);
-      message(input,true);
-      const tokens=input.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(x=>x.length>=3);
-      const scored=facts.map((f,i)=>{
-        let score=0;const full=input.toLowerCase();
-        for(const term of f.terms){if(full.includes(term))score+=term.length>5?3:2;else if(term.split(' ').length===1&&tokens.includes(term))score+=1;}
-        if(full.includes('signalforge')&&f.href==='signalforge.html#verification'&&/(test|verif|physical|fabricat|production|working)/.test(full))score+=10;
-        if(full.includes('signalforge')&&f.href==='signalforge.html#enclosure'&&/(cad|3d|enclosure|housing|autocad)/.test(full))score+=10;
-        return {...f,score};
-      }).sort((a,b)=>b.score-a.score);
-      const best=scored[0];
-      if(best&&best.score>0){message(best.answer,false,best);}
-      else{message('I don’t have a verified answer for that in the portfolio. You can browse the project pages or contact Simon directly.',false,{label:'Contact Simon',href:'index.html#contact'});}
-    }
-    form.addEventListener('submit',e=>{e.preventDefault();answer(field.value);field.value='';field.focus();});
-    $$('[data-question]',widget).forEach(b=>b.addEventListener('click',()=>answer(b.dataset.question)));
-  }
   function setupArchitectureExplorer(){
     if(home)return;
     const diagram=$('.sf-flow[aria-label="SignalForge data path"]') || $('.sf-flow[aria-label="System architecture diagram"]');
@@ -213,6 +163,5 @@
   setupSignalforgeModel();
   setupLightbox();
   setupArchitectureExplorer();
-  setupAssistant();
   setupFoldableEvidence();
 })();

@@ -30,3 +30,15 @@ test('local links, assets and fragment targets resolve across project pages',()=
   }
   assert.deepEqual(errors,[],errors.join('\n'));
 });
+
+
+test('no floating Ask about my work or portfolio guide is shipped',()=>{
+  for(const page of pages){
+    const html=readFileSync(join(base,page),'utf8');
+    assert.doesNotMatch(html,/assistant-widget|assistant-panel|data-assistant|Ask about my work/i,page);
+  }
+  const js=readFileSync(join(base,'portfolio.js'),'utf8');
+  const css=readFileSync(join(base,'editorial.css'),'utf8');
+  assert.doesNotMatch(js,/setupAssistant|buildAssistantMarkup|assistant-widget|Ask about my work/i);
+  assert.doesNotMatch(css,/assistant-widget|assistant-panel|assistant-launch/i);
+});

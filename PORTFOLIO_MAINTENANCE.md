@@ -5,7 +5,7 @@ The site is deployed as static HTML/CSS/JavaScript through GitHub Pages. The lan
 ## Shared components
 
 - `editorial.css` is the site-wide visual system. It also provides presentation overrides for the legacy project pages.
-- `portfolio.js` handles navigation, theme preference, project filtering, image viewing, the optional 3D viewer and the offline portfolio guide. There is no API key or paid model service.
+- `portfolio.js` handles navigation, theme preference, project filtering, image viewing, the optional 3D viewer . There is no API key or paid model service.
 - `engineering-case.css` styles the factual project problem/constraints/design decision briefs preserved on each project page.
 - `assets/models/` holds web-optimised display models derived from the project's existing STEP and STL geometry. The PCB view contains the original board geometry and measured component locations, but simplified envelopes rather than every detailed package mesh. These GLB files are viewing aids only. The authoritative source geometry and manufacturing documentation remain in the SignalForge GitHub repository.
 
@@ -17,9 +17,13 @@ The site is deployed as static HTML/CSS/JavaScript through GitHub Pages. The lan
 - Keep distinction between software simulation, physical prototype, CAD-stage hardware and manufacturing release.
 - The CV is not currently hosted as a public download. The site displays a truthful email request instead of a broken link.
 
-## Portfolio guide limitations and privacy
+## Interface and privacy
 
-The guide uses a fixed set of responses grounded in the public portfolio. It is not a generative model, does not send visitor questions to a server and has a local rate limit. The optional `@google/model-viewer` script is requested from jsDelivr only after the visitor clicks to open a 3D model. A static image and original CAD links remain when the external script is unavailable.
+The former floating “Ask about my work” widget, prewritten question-answer data and associated styles have been removed. Portfolio visitors use the normal navigation, case studies and direct contact link instead. The optional `@google/model-viewer` script loads from jsDelivr only when a visitor chooses to open the real 3D CAD viewer. The static image and original CAD links remain available without it.
+
+## Visual direction from the reference video
+
+Warm ivory/cream base, dark forest-green accents, large expressive serif headings, quiet sans-serif labels, strict editorial grid, fine dividers and ample whitespace. The video also shows project-list to detail overlays and scroll-based card stacking; these are interaction references, not evidence that the existing site implements every animation. Keep engineering drawings and actual project imagery, not stock graphics, as the visual content. Avoid a chat assistant or any floating promotional widget.
 
 ## Preview and QA
 
