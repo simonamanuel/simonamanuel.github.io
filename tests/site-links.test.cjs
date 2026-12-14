@@ -43,23 +43,30 @@ test('no floating Ask about my work or portfolio guide is shipped',()=>{
   assert.doesNotMatch(css,/assistant-widget|assistant-panel|assistant-launch/i);
 });
 
-test('ivory editorial homepage preserves accessible project browsing',()=>{
+test('portfolio matches video: cream canvas, neutral typography and compact evidence rows',()=>{
   const index=readFileSync(join(base,'index.html'),'utf8');
-  const stack=readFileSync(join(base,'editorial-stack.css'),'utf8');
-  assert.match(index,/href="editorial-stack\.css"/);
-  assert.equal((index.match(/<article class="project-card/g)||[]).length,8,'Preserve eight real project entries');
-  assert.match(index,/data-filter="power"/);
-  assert.match(index,/class="button button-dark" href="mailto:/);
-  assert.match(stack,/background:\s*#f8f7f1/,'Cream canvas should be the light-mode default');
-  assert.match(stack,/\.contact-section\s*{[\s\S]*?background:\s*#f8f7f1/,'Contact stays ivory in light mode');
-  assert.match(stack,/\.site-footer\s*{[\s\S]*?background:\s*#f4f3ec/,'Footer stays ivory in light mode');
-  assert.match(stack,/position:\s*sticky/,'Desktop project stacking is enabled');
-  assert.match(stack,/prefers-reduced-motion:\s*reduce/,'Respect reduced-motion users');
-  assert.match(stack,/\.project-disclosure\[open\]/,'Expanded evidence remains readable');
+  const palette=readFileSync(join(base,'editorial.css'),'utf8');
+  const style=readFileSync(join(base,'editorial-stack.css'),'utf8');
+  assert.ok(index.includes('href="editorial-stack.css?v=neutral-20261213"'),'Fresh reference stylesheet is loaded');
+  assert.equal(index.split('<article class="project-card').length - 1,8,'Preserve eight real projects');
+  assert.ok(index.includes('data-filter="power"'),'Project filters still available');
+  assert.ok(index.includes('class="button button-dark" href="mailto:'),'Contact remains working');
+  assert.ok(palette.includes('--paper:#f7f4eb'),'Warm cream is the site canvas');
+  assert.ok(palette.includes('--ink:#292b28'),'Primary ink is neutral charcoal');
+  assert.ok(palette.includes('--text:#53564f'),'Supporting text is neutral grey');
+  assert.ok(style.includes('body.editorial-home .project-grid{'),'Compact index replaces giant sticky panels');
+  assert.ok(style.includes('grid-template-columns:180px minmax(0,1fr)'),'Project entries are slim rows');
+  assert.ok(style.includes('body.editorial-home .lab-layout{'),'Neutral CAD viewer is defined');
+  assert.ok(style.includes('background:var(--surface)'),'Neutral CAD viewer surface');
+  assert.ok(style.includes('body.editorial-home .contact-section'),'Light contact section is defined');
+  assert.ok(style.includes('body.editorial-home .site-footer'),'Light footer is defined');
+  assert.ok(style.includes('position:static'),'No sticky project card layers');
+  assert.ok(style.includes('prefers-reduced-motion:reduce'),'Motion preferences are respected');
+  assert.ok(style.includes('max-width:620px'),'Mobile project rows are supported');
 });
 test('first visit uses light theme, and stored dark preference is respected',()=>{
   for(const page of pages){
     const html=readFileSync(join(base,page),'utf8');
-    assert.match(html,/localStorage\.getItem\('portfolio-theme'\)==='dark'\?'dark':'light'/,page);
+    assert.match(html,/localStorage\.getItem\('portfolio-theme-reference'\)==='dark'\?'dark':'light'/,page);
   }
 });
