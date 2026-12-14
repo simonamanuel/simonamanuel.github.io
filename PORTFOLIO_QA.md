@@ -47,3 +47,12 @@ For any new project or result, update its project page, homepage listing, guide 
 - Added a progressive CSS sticky layout for eight project cards on tall desktop screens, with reduced-motion and narrow-viewport fallbacks. The expanded case-study state disables stacking.
 - Set the first-visit theme to ivory/light while retaining explicit localStorage dark-mode preference across all ten HTML pages.
 - Added automated source checks for the cream surfaces, all eight projects, the link/filters, reduced-motion handling and first-visit theme. Actual browser-based visual and interaction checks still need confirmation by CI or a rendered-browser pass.
+
+## December 2026: Video-matched neutral palette correction
+
+- Re-opened the actual attached TikTok recording and examined frames showing the header, compact project list, expanded project details, experience list, capability grid and technical work section. The page is overwhelmingly cream with neutral text; green is used lightly.
+- Replaced the shared green-biased text/surface tokens with cream/charcoal/neutral grey and retained green only as a restrained accent.
+- Rebuilt the earlier overlarge desktop sticky cards as more faithful compact engineering-project rows and removed the green hero and green 3D-panel backplates.
+- Retained authentic project media, all eight project entries, project filters, expandable technical notes, links and SignalForge interactive lab.
+- The video does not demonstrate a mandatory full-page green aesthetic or the oversized sticky project cards previously implemented. The redesigned layout follows the visible source evidence instead.
+- Automated tests check the cream/charcoal tokens, project list structure, neutral model viewer and responsive behaviour. Full browser-based visual comparison remains a separate validation step.
