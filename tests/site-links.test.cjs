@@ -72,7 +72,7 @@ test('first visit uses light theme, and stored dark preference is respected',()=
 });
 
 test('public copy uses natural punctuation without decorative arrows or badges',()=>{
-  const decorative=/[—↗↖↘↙↑↓←✳✓]/;
+  const decorative=/[—↗↖↘↙↑↓←✳✓·]/;
   for(const page of pages){
     const html=readFileSync(join(base,page),'utf8');
     assert.doesNotMatch(html,decorative,'Unexpected decorative punctuation in '+page);
