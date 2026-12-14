@@ -11,7 +11,7 @@
   function switchTheme(){
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
-    try { localStorage.setItem('portfolio-theme', next); } catch(e) {}
+    try { localStorage.setItem('portfolio-theme-reference', next); } catch(e) {}
     updateThemeButtons();
   }
   function updateThemeButtons(){
